@@ -72,7 +72,7 @@ which covers almost every phone made since 2017.
 song's), ringed in that picture's colours. The search box finds any song in
 any playlist. **Hold a playlist's card** for its menu: Play, Shuffle, Share
 playlist, Rename playlist, Change picture, Check YouTube for new songs, Check
-for wrong audio and Delete playlist. A renamed playlist keeps its plays,
+for wrong audio, Find same-name songs and Delete playlist. A renamed playlist keeps its plays,
 favourites, lyrics, picture and YouTube link.
 
 **Inside a playlist**, tap a song to play it. The **...** button opens the
@@ -169,6 +169,13 @@ top right) plays the music on another device.
   with it; after the first move, the same playlist is one tap away), delete a
   playlist when you're done sorting it - or **Delete all songs** to empty it
   and keep the playlist - hide or delete songs.
+- **Same-name finder:** hold a playlist's card > **Find same-name songs**
+  (or the **...** inside a playlist) shows only the songs in that playlist
+  that share a name with another one, side by side - likely copies by the
+  same artist first, then the same name by different artists. Copy marks
+  like " (1)" and brackets like (Official Video) are ignored, but a remix,
+  live or edit is never lumped in with the original. Nothing is deleted -
+  you look them over and hold a song to delete the one you don't want.
 - **Wrong audio check:** hold a playlist's card > **Check for wrong audio**
   finds songs that play a different song than the name says (common with
   files saved by title from other downloaders) and downloads the right ones.

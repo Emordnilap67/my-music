@@ -1,3 +1,9 @@
+**New in 21.3:**
+
+Alright, so this one's just one new thing, but it's a handy one.
+
+- **Find same-name songs** - hold a playlist's card, or tap the three dots inside a playlist, and hit **Find same-name songs**. It shows you only the songs in that playlist that share a name with another song, side by side, so you can go in there and look them over yourself. The ones by the same artist (probably copies) come first, then the same name by different artists after. Stuff like " (1)" or (Official Video) gets ignored, but a remix or a live version or whatever is never counted as the same song as the original. It doesn't delete anything - you hold the song you don't want and delete it from its menu like normal. Tap **All songs** to go back to the whole playlist
+
 **New in 21.2:**
 
 Alright, so this one's a bunch of fixes and a couple of nice ones.
