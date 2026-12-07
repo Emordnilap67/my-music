@@ -1,3 +1,10 @@
+**New in 21.4:**
+
+Alright, so this one's two things.
+
+- **Songs from your other device show up by themselves** - if you keep your music folder the same on your phone and your tablet with a sync app (Syncthing or whatever), a song you add on one now shows up on the other by itself, within a minute or so while the app's open. Before, you had to go hit **Update library** for it. Wherever you are stays put - an open playlist stays open with your search, the player stays up
+- **Should run cooler** - the gravitational lens round the visualizer is painted right into the galaxy now, instead of sitting on top of it as its own layers, so your phone or tablet isn't mixing the whole spinning galaxy over again on every frame. It looks exactly the same, galaxy only too - it just shouldn't make your phone work as hard
+
 **New in 21.3:**
 
 Alright, so this one's just one new thing, but it's a handy one.

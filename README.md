@@ -159,6 +159,10 @@ top right) plays the music on another device.
   folder the same on a phone and a tablet with a sync app and your hearts
   are the same on both - each device's hearts are merged the first time,
   nothing lost.
+- **Songs from your other device come in by themselves:** with the music
+  folder kept the same by a sync app, a song added on one device shows up on
+  the other within a minute while the app is open - no **Update library**
+  needed. An open playlist stays open where you were.
 - **Sort the way Spotify does:** Recently played, Most played, Recently
   added, Title or Artist, each with its order flipped. A song counts as
   played after 30 seconds.

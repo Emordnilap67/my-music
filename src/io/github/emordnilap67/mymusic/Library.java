@@ -194,6 +194,48 @@ final class Library {
      * Update library: index songs Android has not seen yet, drop ones that
      * are gone, read again. Runs off the main thread. Returns a short line.
      */
+    /* songs another app writes into a playlist folder (a sync from another device, a file manager) are not in Android's media
+       index until Update library scans them. So the app looks by itself (MainActivity.songTick - on screen, then every minute):
+       each playlist folder's time against the last look; one moved = the songs on disk against the list, and only then the same
+       work as Update library. null = nothing new. */
+    private static final java.util.concurrent.atomic.AtomicBoolean looking = new java.util.concurrent.atomic.AtomicBoolean();
+
+    static String songsArrived(Context c) {
+        if (!looking.compareAndSet(false, true)) return null;
+        try {
+            File[] dirs = new File(rootPath()).listFiles();
+            if (dirs == null) return null;
+            List<String> st = new ArrayList<>();
+            for (File d : dirs) if (d.isDirectory() && !d.getName().startsWith(".")) st.add(d.getName() + "\t" + d.lastModified());
+            Collections.sort(st);
+            String stamp = android.text.TextUtils.join("\n", st);
+            android.content.SharedPreferences pr = c.getSharedPreferences("library", Context.MODE_PRIVATE);
+            if (stamp.equals(pr.getString("stamp", null))) return null;
+            Library old = get(c);
+            boolean differ = false;
+            int seen = 0;
+            for (File d : dirs) {
+                if (differ || !d.isDirectory() || d.getName().startsWith(".")) continue;
+                File[] fs = d.listFiles();
+                if (fs == null) continue;
+                for (File f : fs) {
+                    String n = f.getName();
+                    if (n.startsWith(".") || !isAudio(n) || !f.isFile()) continue;
+                    seen++;
+                    if (!old.paths.contains(f.getAbsolutePath())) { differ = true; break; }
+                }
+            }
+            if (!differ && seen > 0 && seen != old.paths.size()) differ = true;      // a song gone
+            String msg = differ ? rescan(c) : null;
+            pr.edit().putString("stamp", stamp).apply();     // the time from BEFORE the look - a song landing meanwhile is seen next minute
+            return msg;
+        } catch (Exception e) {
+            return null;
+        } finally {
+            looking.set(false);
+        }
+    }
+
     static String rescan(Context c) {
         Library old = get(c);
         Set<String> onDisk = new HashSet<>();

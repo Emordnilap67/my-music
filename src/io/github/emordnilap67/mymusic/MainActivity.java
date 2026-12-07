@@ -272,9 +272,28 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         }
     };
 
+    /** songs another device (or any app) puts in the folders come into the list by themselves - Library.songsArrived */
+    private final Runnable songTick = new Runnable() {
+        @Override
+        public void run() {
+            final android.content.Context a = getApplicationContext();
+            if (granted) new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String m = Library.songsArrived(a);
+                    if (m == null) return;
+                    PlayerService.run(a, LIBRARY_CHANGED);
+                    page("window.songsArrived&&songsArrived(" + Library.q(m) + ")");
+                }
+            }).start();
+            h.postDelayed(this, 60000);
+        }
+    };
+
     @Override
     protected void onPause() {
         h.removeCallbacks(favTick);
+        h.removeCallbacks(songTick);
         Viz.release();                        // the ring only runs while it can be seen
         if (web != null) web.onPause();      // the page rests while the app is not on screen
         super.onPause();
@@ -297,6 +316,8 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         Retry.check(this);                    // songs that were waiting for YouTube carry on
         h.removeCallbacks(favTick);
         h.post(favTick);
+        h.removeCallbacks(songTick);
+        h.postDelayed(songTick, 1500);
         Connect.opened();
         Sync.maybe(this);
     }
