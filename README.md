@@ -246,6 +246,11 @@ top right) plays the music on another device.
   device's. Devices show up by their own names (a "Galaxy Tab", a "moto
   edge"), so two tablets are told apart. While the app is open, other
   devices on the same Wi-Fi running this app can see yours in their list.
+- **Two devices:** the app never copies songs from one device to another.
+  Connect and the same-song follow work over your Wi-Fi on their own; for
+  the same songs, hearts, playlist pictures and last spot on both, keep the
+  music folder the same with a sync app such as Syncthing. Play counts and
+  settings stay on each device.
 - **Also:** a neon home-screen widget in each song's own colours, from a
   one-row strip up to a big card; controls in the notification and on the
   lock screen; shuffle and repeat; song names show big with every artist
