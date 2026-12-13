@@ -54,8 +54,8 @@ import java.util.concurrent.TimeUnit;
  * picture, words and times come from this device's own copy; songs it lacks are left out). "This phone" brings it back
  * the same way. The volume keys turn the other device up and down while it is the one playing.
  *
- * Only Carmen Musicum signed with the same key is let in: every request carries a token made from the app's signing
- * certificate. Any device on the same Wi-Fi running the same build of the app can see this one while the app is open.
+ * Only the devices you paired are let in (Pair.java): every request carries a stamp made with the key they share. Another
+ * Carmen Musicum on the same Wi-Fi that was never paired with this one can't see it, play on it or take anything from it.
  */
 final class Connect {
     static final int PORT = 47067;
@@ -73,8 +73,7 @@ final class Connect {
     private static boolean started;
     private static Context app;
     static String myId = "", myName = "Phone", myLabel = "";
-    private static String token = "";
-    private static int myPort;
+    static int myPort = PORT;
     private static NsdManager.RegistrationListener reg;
 
     /** the device this one is the remote of; null = this device plays the music itself */
@@ -95,7 +94,7 @@ final class Connect {
     private static volatile long favHoldUntil;
 
     /** devices found (id -> where) */
-    private static final Map<String, Peer> seen = new ConcurrentHashMap<>();
+    static final Map<String, Peer> seen = new ConcurrentHashMap<>();
     private static volatile boolean scanning;
     private static final List<NsdServiceInfo> toResolve = new ArrayList<>();
     private static boolean resolving;
@@ -113,7 +112,7 @@ final class Connect {
         }
         myName = app.getResources().getConfiguration().smallestScreenWidthDp >= 600 ? "Tablet" : "Phone";
         myLabel = deviceName(app);
-        token = makeToken(app);
+        Pair.start(app);
         try {
             JSONArray a = new JSONArray(pr.getString("peers", "[]"));
             for (int i = 0; i < a.length(); i++) {
@@ -147,28 +146,6 @@ final class Connect {
         return n.length() > 40 ? n.substring(0, 40) : n;
     }
 
-    private static String makeToken(Context c) {
-        try {
-            PackageManager pm = c.getPackageManager();
-            Signature[] sigs;
-            if (Build.VERSION.SDK_INT >= 28) {
-                PackageInfo pi = pm.getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
-                sigs = pi.signingInfo.getApkContentsSigners();
-            } else {
-                @SuppressWarnings("deprecation")
-                PackageInfo pi = pm.getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNATURES);
-                sigs = pi.signatures;
-            }
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            md.update("carmen-musicum-connect".getBytes("UTF-8"));
-            for (Signature s : sigs) md.update(s.toByteArray());
-            StringBuilder b = new StringBuilder();
-            for (byte x : md.digest()) b.append(String.format(Locale.ROOT, "%02x", x));
-            return b.toString();
-        } catch (Exception e) {
-            return "none";
-        }
-    }
 
     // ---------------------------------------------------------------- this device, listening
 
@@ -239,13 +216,14 @@ final class Connect {
             String[] rl = line.split(" ");
             String method = rl[0], path = rl.length > 1 ? rl[1] : "/";
             int len = 0;
-            String tok = "", h;
+            String tok = "", fromId = "", h;
             while ((h = readLine(in)) != null && !h.isEmpty()) {
                 int c = h.indexOf(':');
                 if (c < 0) continue;
                 String k = h.substring(0, c).trim().toLowerCase(Locale.ROOT), v = h.substring(c + 1).trim();
                 if (k.equals("content-length")) len = Integer.parseInt(v);
                 else if (k.equals("x-carmen")) tok = v;
+                else if (k.equals("x-id")) fromId = v;
             }
             byte[] body = new byte[Math.max(0, Math.min(len, 4 << 20))];
             int got = 0;
@@ -254,13 +232,33 @@ final class Connect {
                 if (n < 0) break;
                 got += n;
             }
-            if (token.equals(tok) && path.startsWith("/vizstream")) {   // the ring's readings, as they come
+            // pairing: a device with its "Pair a device" window open (no key yet)
+            if (path.startsWith("/pair")) {
+                Pair.serve(s, path, new String(body, 0, got, "UTF-8"), s.getInetAddress() == null ? "" : s.getInetAddress().getHostAddress());
+                return;
+            }
+            boolean ok = Pair.check(tok, method, path);
+            // a call from the other device says where it is now
+            if (ok) LinkLog.heard(fromId, s);
+            if (ok && path.startsWith("/vizstream")) {   // the ring's readings, as they come
                 vizStream(s);
+                return;
+            }
+            if (ok && path.startsWith("/link")) {
+                Link.reply(s, Link.answer(app, path));
+                return;
+            }
+            if (ok && path.startsWith("/small")) {
+                SameOnBoth.serve(app, s, path);
+                return;
+            }
+            if (ok && path.startsWith("/song?")) {
+                Songs.send(app, s, path);
                 return;
             }
             int code = 200;
             String out;
-            if (!token.equals(tok)) {
+            if (!ok) {
                 code = 403;
                 out = "{\"ok\":false}";
             } else {
@@ -282,7 +280,7 @@ final class Connect {
         }
     }
 
-    private static String route(String method, String path, String body, String from) throws Exception {
+    static String route(String method, String path, String body, String from) throws Exception {
         if (path.startsWith("/hello")) {
             return "{\"id\":" + Library.q(myId) + ",\"name\":" + Library.q(myName) + ",\"label\":" + Library.q(myLabel) + ",\"port\":" + myPort + "}";
         }
@@ -322,6 +320,7 @@ final class Connect {
         if (path.startsWith("/cmd")) return cmdHere(new JSONObject(body));
         if (path.startsWith("/playing")) return playingFrom(new JSONObject(body), from);
         if (path.startsWith("/peek")) return peek();
+        if (path.startsWith("/songs")) return Songs.list(app);
         return "{\"ok\":false}";
     }
 
@@ -600,7 +599,10 @@ final class Connect {
         t.host = host;
         t.port = port;
         String r = call(t, "GET", "/hello", null, 1500);
-        if (r == null) return false;
+        if (r == null) {
+            Pair.knock(host, port);       // not paired with this one: is its "Pair a device" window open?
+            return false;
+        }
         try {
             JSONObject o = new JSONObject(r);
             t.id = o.optString("id");
@@ -616,7 +618,28 @@ final class Connect {
         }
     }
 
-    private static void savePeers() {
+    /** pairing done: that device joins the list; with a new key the ones known before are gone (pair them again) */
+    static void pairedWith(String id, String name, String label, String host, int port, boolean newKey) {
+        if (newKey) seen.clear();
+        Peer p = new Peer();
+        p.id = id;
+        p.name = name;
+        p.label = label;
+        p.host = host;
+        p.port = port;
+        seen.put(id, p);
+        savePeers();
+        info();
+    }
+
+    /** unpaired from everything */
+    static void forgetAll() {
+        seen.clear();
+        savePeers();
+        info();
+    }
+
+    static void savePeers() {
         try {
             JSONArray a = new JSONArray();
             for (Peer p : seen.values()) {
@@ -652,6 +675,7 @@ final class Connect {
     }
 
     private static void note(String text) {
+        LinkLog.add(text);
         MainActivity.page("typeof toast==='function'&&toast(" + Library.q(text) + ")");
     }
 
@@ -915,7 +939,7 @@ final class Connect {
                 s.connect(new InetSocketAddress(p.host, p.port), 2500);
                 s.setSoTimeout(4000);
                 OutputStream os = s.getOutputStream();
-                os.write(("GET /vizstream HTTP/1.1\r\nHost: " + p.host + "\r\nX-Carmen: " + token
+                os.write(("GET /vizstream HTTP/1.1\r\nHost: " + p.host + "\r\nX-Carmen: " + Pair.auth("GET", "/vizstream")
                         + "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
                 os.flush();
                 InputStream in = new BufferedInputStream(s.getInputStream());
@@ -1033,7 +1057,7 @@ final class Connect {
             POOL.execute(new Runnable() {
                 @Override
                 public void run() {
-                    call(p, "POST", "/playing", body, 1500);
+                    LinkLog.add("told the " + p.name.toLowerCase(Locale.ROOT) + " this one plays: " + call(p, "POST", "/playing", body, 1500));
                 }
             });
         }
@@ -1052,7 +1076,9 @@ final class Connect {
 
         p.name = o.optString("name", p.name.isEmpty() ? "Device" : p.name);
         p.label = o.optString("label", p.label);
-        p.host = from;
+        // through the away door the address stays as it was
+        LinkLog.add("the " + p.name.toLowerCase(Locale.ROOT) + " says it plays (" + from + ")");
+        if (!from.equals("away")) p.host = from;
         p.port = o.optInt("port", PORT);
         if (remote != null && remote.id.equals(id) && remote != p) { remote.host = p.host; remote.port = p.port; }
         savePeers();
@@ -1061,6 +1087,7 @@ final class Connect {
             @Override
             public void run() {
                 if (remote == null && !localPlaying()) attach(fp);
+                else LinkLog.add("not following it - " + (remote != null ? "already following the " + remote.name.toLowerCase(Locale.ROOT) : "playing here"));
             }
         });
         return "{\"ok\":true}";
@@ -1089,6 +1116,7 @@ final class Connect {
     private static void attach(Peer p) {
         if (remote != null) return;
         remote = p;
+        Link.remoteOn();
         fails = 0;
         remoteState = "{\"remote\":" + Library.q(p.name) + "}";
         info();
@@ -1274,16 +1302,19 @@ final class Connect {
 
     // ---------------------------------------------------------------- plumbing
 
-    private static String call(Peer p, String method, String path, String body, int ms) {
+    static String call(Peer p, String method, String path, String body, int ms) {
+        if (Away.skip(p)) return Away.call(p, method, path, body, ms);
         Socket s = new Socket();
+        boolean reached = false;
         try {
             s.setTcpNoDelay(true);
             s.connect(new InetSocketAddress(p.host, p.port), ms);
             s.setSoTimeout(ms + 2000);
+            reached = true;
             byte[] b = body == null ? new byte[0] : body.getBytes("UTF-8");
             OutputStream os = s.getOutputStream();
-            os.write((method + " " + path + " HTTP/1.1\r\nHost: " + p.host + "\r\nX-Carmen: " + token
-                    + "\r\nContent-Type: application/json\r\nContent-Length: " + b.length
+            os.write((method + " " + path + " HTTP/1.1\r\nHost: " + p.host + "\r\nX-Carmen: " + Pair.auth(method, path)
+                    + "\r\nX-Id: " + myId + "\r\nContent-Type: application/json\r\nContent-Length: " + b.length
                     + "\r\nConnection: close\r\n\r\n").getBytes("UTF-8"));
             os.write(b);
             os.flush();
@@ -1301,7 +1332,10 @@ final class Connect {
             while ((len < 0 || bo.size() < len) && (n = in.read(buf)) > 0) bo.write(buf, 0, n);
             return bo.toString("UTF-8");
         } catch (Exception e) {
-            return null;
+            // it opened the door - only slow, not gone: no detour
+            if (reached) return null;
+            LinkLog.lanFailed(p, path);
+            return Away.after(p, method, path, body, ms);
         } finally {
             try {
                 s.close();

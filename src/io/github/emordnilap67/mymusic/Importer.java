@@ -248,7 +248,7 @@ final class Importer {
      * the real path, or null - and then nothing half-copied is left behind.
      * Always closes in.
      */
-    private static String write(ContentResolver r, Uri tree, String folderId, InputStream in, String name, String type) {
+    static String write(ContentResolver r, Uri tree, String folderId, InputStream in, String name, String type) {
         Uri dst = null;
         try {
             dst = DocumentsContract.createDocument(r, DocumentsContract.buildDocumentUriUsingTree(tree, folderId), type, name);

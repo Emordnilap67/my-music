@@ -814,6 +814,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         Library.Song s = pendingDelete;
         pendingDelete = null;
         if (s == null) return;
+        if (result == RESULT_OK) Changes.log(this, "del", s.key, "", s.size);
         if (result == RESULT_OK) reread("Deleted: " + s.title, true);
         else reread("Not deleted", false);
     }
@@ -1180,6 +1181,85 @@ public class MainActivity extends Activity implements PlayerService.Listener {
             Connect.use(id == null ? "" : id);
         }
 
+        /** take the songs this device doesn't have from another one (id) - the answer comes back as a message */
+        @JavascriptInterface
+        public void cxTake(final String id) {
+            final Uri t = Importer.tree(MainActivity.this);
+            if (t == null) {
+                askTreeThen(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (Importer.tree(MainActivity.this) != null) cxTake(id);
+                    }
+                });
+                return;
+            }
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    page("window.onBusy&&onBusy(" + Library.q(Songs.take(MainActivity.this, t, id)) + ")");
+                }
+            }).start();
+        }
+
+        /** new songs copy by themselves when the two devices meet - the Play on sheet's switch, and the look */
+        @JavascriptInterface
+        public String cxAuto() {
+            return NewSongs.json(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void cxSetAuto(boolean on) {
+            NewSongs.setOn(MainActivity.this, on);
+        }
+
+        @JavascriptInterface
+        public void cxLook() {
+            Link.look(MainActivity.this);
+        }
+
+        /** the background link and away from home - the Play on sheet's switch and box */
+        @JavascriptInterface
+        public String lkInfo() {
+            return Link.info(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void lkSetBg(boolean on) {
+            Link.setBg(MainActivity.this, on);
+        }
+
+        @JavascriptInterface
+        public void lkSetHome(String home) {
+            Away.setHome(MainActivity.this, home);
+        }
+
+        /** pairing: open this device's "Pair a device" window, what it found, the code tapped, close it, unpair everything */
+        @JavascriptInterface
+        public void prOpen() {
+            Pair.open(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public String prState() {
+            return Pair.state();
+        }
+
+        @JavascriptInterface
+        public void prSame(String id) {
+            Pair.same(id);
+        }
+
+        @JavascriptInterface
+        public void prClose() {
+            Pair.close();
+        }
+
+        @JavascriptInterface
+        public void prReset() {
+            Pair.reset(MainActivity.this);
+        }
+
         /** the Sound sheet - evening out, crossfade, equalizer */
         @JavascriptInterface
         public String sound() {
@@ -1337,6 +1417,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
                 @Override
                 public void run() {
                     final String[] r = Importer.moveSong(MainActivity.this, t, s, f);
+                    if (r[1] != null) Changes.log(MainActivity.this, "move", key, r[1], s.size);
                     if (r[1] != null && PlayerService.instance != null) {
                         final String to = r[1];
                         PlayerService.run(MainActivity.this, new PlayerService.Job() {
@@ -1381,7 +1462,9 @@ public class MainActivity extends Activity implements PlayerService.Listener {
             new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    reread(Importer.deletePlaylist(MainActivity.this, t, folder), false);
+                    String msg = Importer.deletePlaylist(MainActivity.this, t, folder);
+                    if (msg.startsWith("Deleted ")) Changes.log(MainActivity.this, "delpl", folder, "", 0);
+                    reread(msg, false);
                 }
             }).start();
         }
@@ -1406,6 +1489,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
                 @Override
                 public void run() {
                     final String[] r = Importer.renamePlaylist(MainActivity.this, t, folder, name);
+                    if (r[1] != null) Changes.log(MainActivity.this, "ren", r[2], r[1], 0);
                     if (r[1] != null) {
                         final String from = r[2], to = r[1];
                         if (PlayerService.instance != null) {
@@ -1446,7 +1530,9 @@ public class MainActivity extends Activity implements PlayerService.Listener {
             new Thread(new Runnable() {
                 @Override
                 public void run() {
-                    reread(Importer.emptyPlaylist(MainActivity.this, t, folder), false);
+                    String msg = Importer.emptyPlaylist(MainActivity.this, t, folder);
+                    if (msg.startsWith("Deleted ")) Changes.log(MainActivity.this, "clear", folder, "", 0);
+                    reread(msg, false);
                 }
             }).start();
         }

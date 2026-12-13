@@ -26,9 +26,11 @@ known as MY MUSIC.*
 - **Add music by sharing.** Share a YouTube playlist and it becomes a
   playlist here, or pour it into one you already have. Switch a playlist's
   YouTube check on and new songs added there arrive by themselves.
-- **Play on your other device.** Like Spotify Connect: with the same songs on
-  your phone and your tablet (or any of your devices), the same song shows on
-  all of them - start it on one and the others follow it, as its remote.
+- **Your devices, linked.** Pair your phone and your tablet once and they
+  keep each other the same by themselves - new songs, hearts, play counts,
+  deletes and renames - over your own Wi-Fi, even from away from home. Like
+  Spotify Connect, start a song on one and the other follows it, as its
+  remote.
 - **Lyrics that keep time.** Timed lyrics light up word by word, there's a
   full-screen **karaoke** mode, and badly timed lyrics are caught and
   replaced automatically.
@@ -244,13 +246,32 @@ top right) plays the music on another device.
   works with the other app closed too, when a sync app keeps the folder the
   same). The remote's ring keeps the same shape and turn as the playing
   device's. Devices show up by their own names (a "Galaxy Tab", a "moto
-  edge"), so two tablets are told apart. While the app is open, other
-  devices on the same Wi-Fi running this app can see yours in their list.
-- **Two devices:** the app never copies songs from one device to another.
-  Connect and the same-song follow work over your Wi-Fi on their own; for
-  the same songs, hearts, playlist pictures and last spot on both, keep the
-  music folder the same with a sync app such as Syncthing. Play counts and
-  settings stay on each device.
+  edge"), so two tablets are told apart. Only the devices you paired can
+  see yours.
+- **Pair your devices once:** open the **devices** button > **Pair a
+  device** on both (same Wi-Fi). They find each other and both show the
+  same 6-digit code - tap it on both and they're paired. Pair a third one
+  with either and all of them know each other. Until you pair them, another
+  Carmen Musicum on the same Wi-Fi (somebody else's) can't see yours, play
+  on it or take anything from it. **Unpair everything** is in the same place.
+- **Your devices keep each other the same:** **Take its songs** copies the
+  songs this device doesn't have from the other one. After that, a song new
+  on one comes to the other by itself when they meet (a switch turns it
+  off). Hearts, the last spot, playlist pictures and by-ear lyrics are the
+  same on both, play counts are added up, and a song you delete, move or
+  rename - or a playlist you rename, empty or delete - goes the same way on
+  the other one within a second or two (a song only goes if it's the same
+  file). Copies only ever add; nothing is deleted that you didn't delete.
+- **Stay linked in the background:** a quiet notification keeps the link
+  open with the app closed, so a song started on the other device shows on
+  this one's widget and lock screen at once, and the two catch up every 15
+  minutes. One switch in the devices list turns it off.
+- **Away from home:** in your router's app or settings, forward port 47077
+  to your phone and 47078 to your tablet, then type your home's internet
+  address once under **Away from home**. Away, the buttons, what's playing,
+  the last spot and your deletes and renames still go through, locked with
+  a key only your devices share; the song files, pictures and lyrics wait
+  until you're home.
 - **Also:** a neon home-screen widget in each song's own colours, from a
   one-row strip up to a big card; controls in the notification and on the
   lock screen; shuffle and repeat; song names show big with every artist
@@ -266,6 +287,8 @@ top right) plays the music on another device.
 | Record audio | Android's name for letting an app read the sound it is playing itself, which the moving ring needs. Carmen Musicum never opens the microphone. Say no and the ring stays still. |
 | Alarms | to carry on downloading by itself after YouTube's pause |
 | Internet | downloads, lyrics and downloader updates; Connect talks to your other device over your Wi-Fi |
+| Connected device, start at boot | keeps the link to your paired devices open in the background (a quiet notification shows it) and brings it back after a restart; one switch turns it off |
+| Wi-Fi multicast | to find your other device on the Wi-Fi |
 
 Folder access is asked for once, through Android's own folder picker, and
 only for the folder you choose.

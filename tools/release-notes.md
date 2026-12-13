@@ -1,3 +1,15 @@
+**New in 22.0:**
+
+Alright, so this one's the big one - your phone and your tablet actually talk to each other now.
+
+- **Pair your devices** - hit the **devices** button in the player, then **Pair a device**, on both of them (same Wi-Fi). They find each other and both show the same 6-digit code, tap it on both, done. Only paired devices see each other now, so somebody else's Carmen Musicum on the same Wi-Fi can't see yours or mess with your music. Heads up: if you used Play on between your devices before, pair them once after you update
+- **Take its songs** - in the devices list, grab the songs the other device has that this one doesn't. Copies only, it never deletes anything
+- **New songs come over by themselves** - add a song on one and it shows up on the other next time they meet. There's a switch if you don't want that
+- **Same everything on both** - hearts, where you left off, playlist pictures and the lyrics, and your play counts get added up from both
+- **Deletes, moves and renames carry over** - delete a song on your phone and it's gone off your tablet too, within a second or two, and if it was playing there it just skips. Same for moving a song, renaming a playlist or emptying one
+- **Stays linked in the background** - a quiet little notification keeps the two connected with the app closed, so the widget and the lock screen follow along. You can switch it off in the devices list
+- **Away from home** - forward one port on your router for each device and type your home's internet address once, and the buttons, what's playing and your deletes and renames still go through when you're out. The song files themselves wait till you're home
+
 **New in 21.4:**
 
 Alright, so this one's two things.

@@ -107,7 +107,7 @@ final class Plays {
     }
 
     static synchronized String json(Context c) {
-        if (text == null) text = all(c).toString();
+        if (text == null) text = SameOnBoth.plays(c, all(c));
         return text;
     }
 }

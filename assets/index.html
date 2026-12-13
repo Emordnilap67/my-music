@@ -3313,9 +3313,10 @@ function drawDevs() {
     const on = CX.remote === d.id;
     h += '<button class="srow sortrow" data-dev="' + esc(d.id) + '" aria-checked="' + on + '"><span>' + esc(d.label || d.name) + '<small>' + (d.label ? esc(d.name) + ' · ' : '') +
       (on ? "Playing there - this " + me + " is the remote" : "Play there - this " + me + " becomes the remote") + '</small></span></button>';
+    h += '<button class="srow" data-take="' + esc(d.id) + '"><span>⇩ Take its songs<small>The songs this ' + me + ' doesn\'t have - copies only, never deletes</small></span></button>';
   });
   if (CX.scanning) h += '<div class="dnote">Looking on your Wi-Fi...</div>';
-  else if (!CX.devs.length) h += '<div class="dnote">No other device found. Open Carmen Musicum on the other one (same Wi-Fi), then look again.</div><button class="srow" id="dAgain">Look again</button>';
+  else if (!CX.devs.length) h += '<div class="dnote">No paired device found. Pair your other device once (Pair a device, below), then open Carmen Musicum on both (same Wi-Fi) and look again.</div><button class="srow" id="dAgain">Look again</button>';
   $("#dList").innerHTML = h;
 }
 function openDev() {
@@ -3328,6 +3329,7 @@ $("#ndev").onclick = openDev; $("#cxbar").onclick = openDev; $("#dCancel").oncli
 $("#dsheet").addEventListener("click", e => {
   if (e.target.id === "dsheet") { closeDev(); return; }
   if (e.target.closest("#dAgain")) { N.cxScan(); return; }
+  const tk = e.target.closest("[data-take]"); if (tk) { closeDev(); toast("Taking the songs you don't have... it can take a while"); N.cxTake(tk.dataset.take); return; }
   const b = e.target.closest("[data-dev]"); if (!b) return;
   const id = b.dataset.dev, d = CX.devs.find(x => x.id === id);
   closeDev();
@@ -5812,5 +5814,8 @@ document.getElementById("refresh").addEventListener("click", function () {
   try { setTimeout(function () { location.reload(); }, 250); } catch (e) { /* the next tap tries again */ }
 });
 </script>
+<script src="newsongs.js?v=1"></script>
+<script src="link.js?v=1"></script>
+<script src="pair.js?v=1"></script>
 </body>
 </html>
