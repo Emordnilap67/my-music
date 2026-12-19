@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An invisible picture with the card's own shape (7 wide x 3 tall). The card copies its height from it: any taller and the card keeps this shape, centred. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#00000000" />
+    <size android:width="400dp" android:height="232dp" />
+</shape>

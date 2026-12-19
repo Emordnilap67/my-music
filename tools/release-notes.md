@@ -1,3 +1,11 @@
+**New in 23.0:**
+
+Alright, so this one's a bunch of little fixes that make it way nicer to use, especially with two devices.
+
+- **Plays where you tap** - if your tablet's just following your phone by itself and you hit play on the tablet's widget, it plays right there on the tablet now, not on your phone. If the music's playing on the other one, pause still pauses it there. And tapping a song plays it right where you tapped it. Picking a device in Play on still makes it a real remote like before
+- **Shuffle spreads the artists out** - no more two songs from the same band back to back. Every playlist, every shuffle, each artist gets spread out through the whole list, kinda like how Spotify does it
+- **Widget stays the same shape** - make the widget any size you want and the card keeps its shape in the middle, like YouTube's does, and the buttons stay in one straight row instead of going all staircase on you
+
 **New in 22.0:**
 
 Alright, so this one's the big one - your phone and your tablet actually talk to each other now.

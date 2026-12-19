@@ -1050,6 +1050,17 @@ public class MainActivity extends Activity implements PlayerService.Listener {
             } catch (Exception e) {
                 return;
             }
+            if (Connect.remote != null && Connect.ownPress("song", new Runnable() {     // following by itself: a song tapped here plays here
+                @Override
+                public void run() {
+                    PlayerService.run(MainActivity.this, new PlayerService.Job() {
+                        @Override
+                        public void run(PlayerService p) {
+                            p.setQueue(keys, index, shuffle);
+                        }
+                    });
+                }
+            })) return;
             if (Connect.remote != null) { Connect.cmd("play", "keys", new JSONArray(keys), "i", index, "shuffle", shuffle); return; }
             PlayerService.run(MainActivity.this, new PlayerService.Job() {
                 @Override
@@ -1062,7 +1073,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         @JavascriptInterface
         public void toggle() {
             Slow.mark(MainActivity.this);              // the freeze watch (Slow.java)
-            if (Connect.remote != null) { Connect.cmd("toggle"); return; }
+            if (Connect.remote != null && !Connect.byItself) { Connect.cmd("toggle"); return; }     // following by itself: PlayerService.toggle decides
             PlayerService.run(MainActivity.this, new PlayerService.Job() {
                 @Override
                 public void run(PlayerService p) {
@@ -1074,7 +1085,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         @JavascriptInterface
         public void next() {
             Slow.mark(MainActivity.this);              // the freeze watch (Slow.java)
-            if (Connect.remote != null) { Connect.cmd("next"); return; }
+            if (Connect.remote != null && !Connect.byItself) { Connect.cmd("next"); return; }
             PlayerService.run(MainActivity.this, new PlayerService.Job() {
                 @Override
                 public void run(PlayerService p) {
@@ -1122,7 +1133,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         @JavascriptInterface
         public void prev() {
             Slow.mark(MainActivity.this);              // the freeze watch (Slow.java)
-            if (Connect.remote != null) { Connect.cmd("prev"); return; }
+            if (Connect.remote != null && !Connect.byItself) { Connect.cmd("prev"); return; }
             PlayerService.run(MainActivity.this, new PlayerService.Job() {
                 @Override
                 public void run(PlayerService p) {

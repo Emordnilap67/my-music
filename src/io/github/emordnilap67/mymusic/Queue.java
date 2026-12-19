@@ -276,8 +276,10 @@ final class Queue {
             if (!fresh && (heard.contains(k) || copyOfAny(k, heardHere))) later.add(k);
             else now.add(k);
         }
-        Collections.shuffle(now, rnd);
-        Collections.shuffle(later, rnd);
+        now = spread(now);               // each artist spread out (was Collections.shuffle)
+        apart(now, first != null && base.contains(first) ? artistOf(first) : null);
+        later = spread(later);
+        apart(later, null);
         // a second copy of a song already in "now" waits until later
         List<String> a = new ArrayList<>(), keep = new ArrayList<>();
         if (first != null && base.contains(first)) { a.add(first); keep.add(first); }
@@ -289,6 +291,66 @@ final class Queue {
         a.addAll(later);
         a.addAll(second);
         return a;
+    }
+
+    /* The shuffle spreads each artist's songs out, the way Spotify's does - every artist's
+       songs evenly apart through the list from a random start, with a little wobble, so one band never bunches up. */
+    private List<String> spread(List<String> keys) {
+        if (keys.size() < 3) {
+            Collections.shuffle(keys, rnd);
+            return keys;
+        }
+        Map<String, List<String>> by = new java.util.LinkedHashMap<>();
+        for (String k : keys) {
+            String who = artistOf(k);
+            List<String> l = by.get(who);
+            if (l == null) by.put(who, l = new ArrayList<>());
+            l.add(k);
+        }
+        final Map<String, Double> at = new java.util.HashMap<>();
+        for (List<String> l : by.values()) {
+            Collections.shuffle(l, rnd);
+            double gap = 1.0 / l.size(), from = rnd.nextDouble() * gap;
+            for (int j = 0; j < l.size(); j++) at.put(l.get(j), from + j * gap + (rnd.nextDouble() - 0.5) * gap * 0.2);
+        }
+        List<String> out = new ArrayList<>(keys);
+        Collections.sort(out, new java.util.Comparator<String>() {
+            @Override
+            public int compare(String x, String y) {
+                return Double.compare(at.get(x), at.get(y));
+            }
+        });
+        return out;
+    }
+
+    /** Never the same artist twice in a row while another can go between (before = the artist just ahead of the list) */
+    private void apart(List<String> l, String before) {
+        String was = before;
+        for (int i = 0; i < l.size(); i++) {
+            if (was != null && was.equals(artistOf(l.get(i)))) {
+                for (int j = i + 1; j < l.size(); j++) {
+                    if (!was.equals(artistOf(l.get(j)))) {
+                        Collections.swap(l, i, j);
+                        break;
+                    }
+                }
+            }
+            was = artistOf(l.get(i));
+        }
+    }
+
+    /** The main artist, from the file name "Artist - Title.mp3" (the first one named: "Ghost, Patrick Wilson" = ghost) */
+    static String artistOf(String key) {
+        String n = key.substring(key.lastIndexOf('/') + 1);
+        int d = n.indexOf(" - ");
+        if (d <= 0) return n.toLowerCase();                    // no artist in the name: a song of its own
+        String w = " " + n.substring(0, d).toLowerCase().trim() + " ";
+        int cut = w.length();
+        for (String s : new String[]{",", " feat", " ft.", " ft ", " featuring ", " & ", " x ", " vs", " with ", " and "}) {
+            int k = w.indexOf(s, 1);
+            if (k > 0 && k < cut) cut = k;
+        }
+        return w.substring(0, cut).trim();
     }
 
     /**

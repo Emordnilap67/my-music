@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Carmen Musicum widget - about 4 x 2: the neon card. Every part is sized by weights from the widget's real size (no sizes
+<!-- Carmen Musicum widget - about 4 x 2: the neon card. Each button sits in its own slot, the same height, centred - one
+     straight row at any size. Every part is sized by weights from the widget's real size (no sizes
      from the launcher needed), the edge is nine pieces drawn in the song's colours
      (NeonArt.frame: corners keep their shape at any size), texts size themselves. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent">
+    <!-- The card keeps its 7 x 3 shape at any size, centred (like YouTube's) - its height comes from w_shape -->
+    <ImageView android:id="@+id/w_shape" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerVertical="true"
+        android:adjustViewBounds="true" android:scaleType="fitXY" android:src="@drawable/widget_shape" android:importantForAccessibility="no" />
+<FrameLayout android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_alignTop="@id/w_shape" android:layout_alignBottom="@id/w_shape">
     <ImageView android:id="@+id/w_plain" android:layout_width="match_parent" android:layout_height="match_parent"
         android:layout_margin="4dp" android:src="@drawable/widget_neon_bg" android:scaleType="fitXY" android:importantForAccessibility="no" />
     <LinearLayout android:id="@+id/w_frame" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
@@ -91,12 +97,18 @@
                 </FrameLayout>
                 <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="164" android:orientation="horizontal" android:baselineAligned="false">
-                    <ImageView android:id="@+id/w_prev" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="133"
-                        android:scaleType="fitStart" android:src="@drawable/ic_wn_prev" android:contentDescription="Previous song" />
-                    <ImageView android:id="@+id/w_play" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="191"
-                        android:scaleType="fitCenter" android:src="@drawable/ic_wn_play" android:contentDescription="Play or pause" />
-                    <ImageView android:id="@+id/w_next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="133"
-                        android:scaleType="fitEnd" android:src="@drawable/ic_wn_next" android:contentDescription="Next song" />
+                    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="133">
+                        <ImageView android:id="@+id/w_prev" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="start|center_vertical"
+                            android:adjustViewBounds="true" android:scaleType="fitCenter" android:src="@drawable/ic_wn_prev" android:contentDescription="Previous song" />
+                    </FrameLayout>
+                    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="191">
+                        <ImageView android:id="@+id/w_play" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="center|center_vertical"
+                            android:adjustViewBounds="true" android:scaleType="fitCenter" android:src="@drawable/ic_wn_play" android:contentDescription="Play or pause" />
+                    </FrameLayout>
+                    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="133">
+                        <ImageView android:id="@+id/w_next" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_gravity="end|center_vertical"
+                            android:adjustViewBounds="true" android:scaleType="fitCenter" android:src="@drawable/ic_wn_next" android:contentDescription="Next song" />
+                    </FrameLayout>
                 </LinearLayout>
                 <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="10" />
             </LinearLayout>
@@ -113,3 +125,4 @@
         <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="24" />
     </LinearLayout>
 </FrameLayout>
+</RelativeLayout>

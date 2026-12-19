@@ -233,7 +233,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
         session = new MediaSession(this, "MyMusic");
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { play(); }
-            @Override public void onPause() { pause(); }
+            @Override public void onPause() { if (Connect.remote != null) Connect.cmd("pause"); else pause(); }   // following - the lock screen's pause pauses it there
             @Override public void onSkipToNext() { next(false); }
             @Override public void onSkipToPrevious() { prev(); }
             @Override public void onSeekTo(long pos) { seek((int) pos); }
@@ -392,14 +392,35 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
         load(k, 0, true);
     }
 
+    /* Connect.ownPress - the music came to this device (or the other one did not answer): what this press does here */
+    private final Runnable playHere = new Runnable() {
+        @Override
+        public void run() {
+            play();
+        }
+    };
+    private final Runnable nextHere = new Runnable() {
+        @Override
+        public void run() {
+            next(false);                      // it loads the next song playing
+        }
+    };
+    private final Runnable prevHere = new Runnable() {
+        @Override
+        public void run() {
+            prev();
+            play();
+        }
+    };
+
     void toggle() {
-        if (Connect.remote != null) { Connect.cmd("toggle"); return; }     // Connect: it is the remote now
+        if (Connect.remote != null) { if (!Connect.ownPress("toggle", playHere)) Connect.cmd("toggle"); return; }     // Connect: it is the remote now, unless it follows by itself
         if (isPlaying() || (wantPlay && preparing)) pause();
         else play();
     }
 
     void play() {
-        if (Connect.remote != null) { Connect.cmd("resume"); return; }
+        if (Connect.remote != null) { if (!Connect.ownPress("resume", playHere)) Connect.cmd("resume"); return; }
         String k = q.current();
         if (k == null) return;
         if (prepared) {
@@ -433,7 +454,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
     }
 
     void next(boolean auto) {
-        if (!auto && Connect.remote != null) { Connect.cmd("next"); return; }
+        if (!auto && Connect.remote != null) { if (!Connect.ownPress("next", nextHere)) Connect.cmd("next"); return; }
         int r0 = q.rounds;
         String k = q.next(auto);
         if (q.rounds != r0) saveQueue();      // a new round of shuffle - saved, so a restart carries on with it
@@ -452,7 +473,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
     }
 
     void prev() {
-        if (Connect.remote != null) { Connect.cmd("prev"); return; }
+        if (Connect.remote != null) { if (!Connect.ownPress("prev", prevHere)) Connect.cmd("prev"); return; }
         if (prepared && mp.getCurrentPosition() > 3000) {
             mp.seekTo(0);
             changed();

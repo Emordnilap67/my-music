@@ -170,7 +170,8 @@ top right) plays the music on another device.
   played after 30 seconds.
 - **Shuffle that never repeats:** a shuffle plays every song in the playlist
   once before any song comes round again - even across restarts - and two
-  copies of the same song count as one.
+  copies of the same song count as one. It spreads each artist out too, so
+  one band's songs never bunch up back to back.
 - **Move and tidy:** move a song to another playlist (its plays and heart go
   with it; after the first move, the same playlist is one tap away), delete a
   playlist when you're done sorting it - or **Delete all songs** to empty it
@@ -226,7 +227,8 @@ top right) plays the music on another device.
   tap.
 - **Phones and tablets:** the app turns sideways on any phone or tablet (it
   follows your auto-rotate), with a wide home page, and the widget fits any
-  size, upright or sideways. Sideways, the player
+  size, upright or sideways - the card keeps its shape and its buttons stay
+  in one straight row. Sideways, the player
   splits in two - the record and the lyrics on the left, the song's name,
   the bar and the buttons on the right.
 - **Play on another device (Connect):** with Carmen Musicum open on two

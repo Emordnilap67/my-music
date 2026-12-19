@@ -78,6 +78,9 @@ final class Connect {
 
     /** the device this one is the remote of; null = this device plays the music itself */
     static volatile Peer remote;
+    /** true = this device follows the other one by itself (the other one started playing, so it attached);
+        false = picked in the Play on sheet (a real remote: every button goes there) */
+    static volatile boolean byItself;
 
     static volatile String myRing = "";
     static volatile long myRingAt;
@@ -723,6 +726,7 @@ final class Connect {
                         }
                     });
                 }
+                byItself = false;                        // picked in the Play on sheet - a real remote
                 remote = p;
                 fails = 0;
                 remoteState = "{\"remote\":" + Library.q(p.name) + "}";
@@ -732,6 +736,50 @@ final class Connect {
                 note("Playing on the " + p.name.toLowerCase(Locale.ROOT));
             }
         });
+    }
+
+    /** A press on THIS device's own buttons (widget, lock screen, headphones, the app) while it follows the other one
+     *  by itself. false = not that case - the press goes on as before. c = "toggle" / "resume" / "next" / "prev": music
+     *  PAUSED there comes here (its song + spot) and plays; music PLAYING there - the press works it there, as before (the
+     *  pause button pauses it there). c = "song" (a song tapped here): it plays here and the other one stops. here = what
+     *  this device does after (play, next, back, the tapped song). */
+    static boolean ownPress(final String c, final Runnable here) {
+        final Peer p = remote;
+        if (p == null || !byItself) return false;
+        CMD.execute(new Runnable() {
+            @Override
+            public void run() {
+                if (remote != p) return;
+                boolean song = c.equals("song");
+                if (!song) {
+                    String st = call(p, "GET", "/state", null, 2500);     // asked now - never an old answer
+                    if (st != null && st.contains("\"playing\":true")) {
+                        if (!c.equals("resume")) cmd(c);
+                        return;
+                    }
+                }
+                String hand = call(p, "GET", "/hand", null, 4000);       // it stops there and hands over its song + spot
+                if (remote != p) return;
+                remote = null;
+                remoteState = "{}";
+                gone();
+                boolean took = false;
+                if (!song && hand != null && hasSong(hand)) {
+                    try {
+                        JSONObject o = new JSONObject(hand);
+                        if (c.equals("toggle") || c.equals("resume")) o.put("playing", true);
+                        took = takeHere(o.toString());
+                    } catch (Exception ignored) {
+                    }
+                }
+                LinkLog.add("pressed here (" + c + ") - the " + p.name.toLowerCase(Locale.ROOT) + "'s music " + (took ? "came here" : "stopped there"));
+                boolean played = took && (c.equals("toggle") || c.equals("resume"));
+                if (here != null && !played) onMain(here);
+                pushLocal();
+                info();
+            }
+        });
+        return true;
     }
 
     /** the music comes back to this device from the one it was the remote of */
@@ -1046,6 +1094,7 @@ final class Connect {
         cp().edit().putLong("np_t", now).apply();
         MAIN.removeCallbacks(WRITE_NOW);
         MAIN.postDelayed(WRITE_NOW, 1500);
+        favChanged();                                    // the devices following this one ask now - their play / pause shows at once
         if (started) announce();
     }
 
@@ -1115,6 +1164,7 @@ final class Connect {
     /** this device becomes the remote of p (the music stays there) */
     private static void attach(Peer p) {
         if (remote != null) return;
+        byItself = true;                                 // by itself - play here still plays here (ownPress)
         remote = p;
         Link.remoteOn();
         fails = 0;
