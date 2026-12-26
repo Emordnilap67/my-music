@@ -1655,7 +1655,13 @@ const LOOPS = (() => {
   const kin = {}; KIN.forEach((g, i) => g.forEach(n => (kin[n] = kin[n] || []).push(i)));
   const related = (a, b) => a >= 0 && b >= 0 && (kin[a] || []).some(g => (kin[b] || []).indexOf(g) >= 0);
   const fresh = NEWEST.filter(n => others.indexOf(n) >= 0);
-  const build = (r, R, prev, next, gap) => {
+  /* a shape never comes back before 15 changes (14 others between), over the end of a round too -
+     next2 = the round the shuffled ones go on with after the last */
+  const APART = 15;
+  /* each shuffled round starts from its own nine digits of pi, and every new try steps on by the
+     golden ratio (0x9E3779B9 = 2^32 / 1.618...) */
+  const PI = "314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593", GOLD = 0x9E3779B9;
+  const build = (r, R, prev, next, gap, next2) => {
     const seq = new Array(N).fill(-1), curve = new Array(N).fill(0);
     const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
     seq[0] = 0; curve[0] = 1;
@@ -1678,6 +1684,7 @@ const LOOPS = (() => {
       const ok = [...left].filter(n => {
         if (!!CURVE[n] !== !!curve[s]) return false;
         for (const t of [s - 1, s + 1]) { const m = t < N ? seq[t] : -1; if (m > 0 && fam(m) === fam(n)) return false; }
+        for (let d = 1; d < APART; d++) if (at(s - d) === n || at(s + d) === n || (next2 && s + d >= N && next2[s + d - N] === n)) return false;
         for (let d = 1; d < gap; d++) if (related(n, at(s - d)) || related(n, at(s + d))) return false;
         return true;
       });
@@ -1691,9 +1698,8 @@ const LOOPS = (() => {
   };
   for (let r = 0; r < RN; r++) {
     let L = null;
-
     if (r === 0 && ROUND0.length === N && others.every(function (n) { return ROUND0.indexOf(n) > 0; })) L = ROUND0.slice();
-    for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd(1009 + r * 7919 + tr * 104729), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap);
+    for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd((+PI.substr((r - 1) * 9, 9) + tr * GOLD) | 0), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap, r === RN - 1 ? out[1] : null);
     out.push(L || [0].concat(others));
   }
   return out;
@@ -1748,9 +1754,21 @@ function ringTo(st, seen) {
 function shufTo(on, first) {
   const C1 = LOOPS[0].length, T = shapeT >= SHUF ? SEQT[C1] + (shapeT - SHUF) % (CYC - SEQT[C1]) : shapeT % CYC;
   let j = 0; while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
-  const u = T - SEQT[j], r = 1 + Math.floor(Math.random() * (LOOPS.length - 2)), R = LOOPS[0].length;
+  const u = T - SEQT[j], R = LOOPS[0].length;
+  /* how many changes until a shape you just saw would be back, for each round - the first tap too (it goes
+     to the circle, so the shape you were on counts as well): any round where that takes 8 changes or more,
+     never the one used last time */
+  const was = []; for (let i = first ? 0 : 1; i < 15; i++) was.push(SEQ[(j - i + SEQ.length) % SEQ.length]);
+  const back = r => {
+    const L = LOOPS[r], k = first ? 0 : Math.max(0, L.indexOf(SEQ[j]));
+    for (let g = 2; g < 15; g++) for (let i = 1; i < g; i++) if ((k + g - i < R ? L[k + g - i] : LOOPS[(r + 1) % LOOPS.length][k + g - i - R]) === was[i - 1]) return g;
+    return 15;
+  };
+  const all = LOOPS.slice(1, -1).map((L, i) => i + 1).filter(r => back(r) >= 8 && r !== shufTo.last);
+  const r = all[Math.floor(Math.random() * all.length)] || 1; if (on) shufTo.last = r;
   if (on) return SHUF + SEQT[r * R + (first ? 0 : Math.max(0, LOOPS[r].indexOf(SEQ[j])))] - SEQT[C1] + (first ? 0 : u);
-  return SEQT[Math.max(0, LOOPS[0].indexOf(SEQ[j]))] + u;
+  const o = back(0) > 5 ? 0 : r;                           /* off: the regular order, unless it would go straight back */
+  return SEQT[o * R + Math.max(0, LOOPS[o].indexOf(SEQ[j]))] + u;
 }
 shapeAt(0);
 const ECH = [], ECHO_MS = 800;

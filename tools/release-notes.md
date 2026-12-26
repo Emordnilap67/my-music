@@ -1,3 +1,13 @@
+**New in 24.1:**
+
+Alright, so this one's all about the shape shuffle.
+
+- **No more going back and forth** - a square turning into a triangle and then right back into a square, that doesn't happen anymore. Once you've seen a shape, at least 14 other ones go by before it comes back around
+- **Shuffle is a new shuffle every time** - turn Shuffle shapes off and back on in the middle of a song, and you get a different mix each time, starting from the shape you're on. The song just keeps playing
+- **A little pi and golden ratio in there** - each shuffled round starts from its own nine digits of pi, and it steps along by the golden ratio. You won't see it, but it's in there, because why not
+
+If you use two devices, put this one on both so they stay on the same shape.
+
 **New in 24.0:**
 
 Alright, so this one's the big shapes update, and all.

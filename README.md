@@ -208,7 +208,8 @@ top right) plays the music on another device.
   then every one once a round in a new order, never two of the same family
   (smooth, star, angular, irregular) back to back and related shapes kept
   apart. **Shuffle shapes** on the home screen mixes them from the start; tap
-  it again and they go back to their own order. The ring keeps moving while
+  it again and they go back to their own order, and every time you turn it on
+  it's a new mix. At least 14 other shapes go by before one comes back. The ring keeps moving while
   you can't see it, so it never jumps back when you do. It turns slowly and swells out to the bars as a circle. On every beat both rings grow a touch and settle back - not
   dancing, just keeping the song's tempo. The Milky Way turns slowly behind it, drawn
   the way it is mapped - a bright golden core and a long bar, ragged arms leaving the
