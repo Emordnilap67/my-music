@@ -1085,6 +1085,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
 
     /** lock screen, notification and the app screen all catch up */
     private void changed() {
+        if (Connect.remote == null) RingClock.playing(isPlaying() || (wantPlay && preparing));
         Connect.localChanged(q.current(), isPlaying() || (wantPlay && preparing), position());
         Library.Song s = Library.get(this).byKey.get(shownKey());
         boolean playing = shownPlaying();
@@ -1190,6 +1191,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
                     + ",\"nx\":" + keys(q.upcoming(12))
                     + ",\"queued\":" + (q.extra != null)
                     + ",\"fav\":" + Favs.has(this, k)   // the heart, so a remote shows the one this device has
+                    + ",\"ring\":" + RingClock.json() + ",\"ringNow\":" + System.currentTimeMillis()
                     + ",\"note\":" + Library.q(note) + "}";
         } catch (Exception e) {
             return "{}";
@@ -1496,6 +1498,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
             o.put("src", q.src == null ? "" : q.src);
             o.put("pos", position());
             o.put("playing", isPlaying() || (wantPlay && preparing));
+            o.put("ring", RingClock.json());
             return o.toString();
         } catch (Exception e) {
             return "{}";
@@ -1535,6 +1538,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
             saveQueue();
             String k = q.current();
             if (k == null) return false;
+            if (o.optBoolean("playing", true) && o.has("ring")) RingClock.set(o.optString("ring"));
             load(k, sameSong ? Math.max(0, o.optInt("pos")) : 0, o.optBoolean("playing", true));
             return true;
         } catch (Exception e) {

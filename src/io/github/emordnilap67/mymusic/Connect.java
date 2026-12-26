@@ -82,11 +82,10 @@ final class Connect {
         false = picked in the Play on sheet (a real remote: every button goes there) */
     static volatile boolean byItself;
 
-    static volatile String myRing = "";
-    static volatile long myRingAt;
     /** the other device's last answer to "what is playing?" (with "remote" added) */
     static volatile String remoteState = "{}";
     private static volatile int fails;
+    private static volatile long followAt;
     private static volatile boolean asking;
     /* the same heart on both: /state carries the playing device's heart ("fav") and the remote takes it; the playing device
        pokes the devices following it the moment its heart changes, so they ask at once instead of at the next 2.5 s.
@@ -362,9 +361,7 @@ final class Connect {
             }
         });
         String s = out[0];
-        String res = s.length() > 2 ? "{\"dev\":" + Library.q(myName) + "," + s.substring(1) : "{\"dev\":" + Library.q(myName) + "}";
-        if (!myRing.isEmpty() && System.currentTimeMillis() - myRingAt < 10000) res = res.substring(0, res.length() - 1) + ",\"ring\":" + myRing + ",\"ringNow\":" + System.currentTimeMillis() + "}";
-        return res;
+        return s.length() > 2 ? "{\"dev\":" + Library.q(myName) + "," + s.substring(1) : "{\"dev\":" + Library.q(myName) + "}";
     }
 
     /** the music comes to this device: the queue + the spot another device handed over */
@@ -395,6 +392,17 @@ final class Connect {
         return ok[0];
     }
 
+
+    private static void pushOwn() {
+        onMain(new Runnable() {
+            @Override
+            public void run() {
+                PlayerService p = PlayerService.instance;
+                if (p != null) push(p.stateJson());
+            }
+        });
+    }
+
     /** a button pressed on the remote */
     private static String cmdHere(final JSONObject o) {
         String c = o.optString("c");
@@ -402,6 +410,11 @@ final class Connect {
             Favs.set(app, o.optString("key"), o.optBoolean("on"));
             MainActivity.page("window.loadFavs&&loadFavs()");
             favChanged();                                // any other device following this one
+            return "{\"ok\":true}";
+        }
+        if (c.equals("ring")) {
+            RingClock.set(o.optString("clock"));
+            pushOwn();
             return "{\"ok\":true}";
         }
         if (c.equals("vol")) {
@@ -729,6 +742,7 @@ final class Connect {
                 byItself = false;                        // picked in the Play on sheet - a real remote
                 remote = p;
                 fails = 0;
+                followAt = System.currentTimeMillis();
                 remoteState = "{\"remote\":" + Library.q(p.name) + "}";
                 info();
                 fetch(p);
@@ -862,7 +876,17 @@ final class Connect {
         }
         fails = 0;
         String s = r.trim();
+        if (noSong(s) && System.currentTimeMillis() - followAt > 15000) {
+            remote = null;
+            remoteState = "{}";
+            gone();
+            note("The " + p.name.toLowerCase(Locale.ROOT) + " has no song open - back on this " + myName.toLowerCase(Locale.ROOT));
+            pushLocal();
+            info();
+            return;
+        }
         takeFav(s);                                      // the playing device's heart
+        try { RingClock.follow(new JSONObject(s)); } catch (Exception e) { }
         remoteState = "{\"remote\":" + Library.q(p.name) + ",\"gotAt\":" + System.currentTimeMillis() + (s.length() > 2 ? "," + s.substring(1) : "}");
         push(remoteState);
         final String st = s;
@@ -876,6 +900,15 @@ final class Connect {
     }
 
     /** the playing device's heart for its song - this remote shows (and keeps) the same */
+
+    private static boolean noSong(String s) {
+        try {
+            return new JSONObject(s).optString("key").isEmpty();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private static void takeFav(String s) {
         try {
             JSONObject o = new JSONObject(s);
@@ -1168,6 +1201,7 @@ final class Connect {
         remote = p;
         Link.remoteOn();
         fails = 0;
+        followAt = System.currentTimeMillis();
         remoteState = "{\"remote\":" + Library.q(p.name) + "}";
         info();
         fetch(p);

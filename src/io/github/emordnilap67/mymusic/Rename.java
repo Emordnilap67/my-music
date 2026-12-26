@@ -55,7 +55,7 @@ final class Rename {
                 }
             } catch (Exception ignored) {
             } finally {
-                Plays.reload();
+                Plays.reload(); Added.renamed(c, pre, now);
             }
         }
         synchronized (Favs.class) {

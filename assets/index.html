@@ -289,6 +289,9 @@ body.playing:not(.nowup) .song.on .eq i{animation-play-state:running}
 #eqBtn{--g1:#FF4F4F;--g2:#FF9B3D}
 /* The row fades out a little inside the frame, so a sliding button melts away before it reaches the
    frame's edge */
+#shapeBtn{--g1:#FFF36B;--g2:#FFC61A}
+.homefoot .hbtns>#shapeBtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff,0 3px 10px -5px var(--g1)}
+
 #home .hbtns{padding:4px 14px 9px;margin-bottom:-5px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
@@ -865,6 +868,7 @@ button,a,input,.song,.pl{touch-action:manipulation}
       <button id="kBtn" class="ghost">Backup</button>
       <button id="sndBtn" class="ghost">Sound</button>
       <button id="eqBtn" class="ghost">Equalizer</button>
+      <button id="shapeBtn" class="ghost" aria-pressed="false">Shuffle shapes</button>
     </div>
     <span id="made"></span>
   </div>
@@ -1342,13 +1346,16 @@ let spin = 0, spinV = 0, spinIn = 0, spinInV = 0;              /* the outer ring
    next, each held a moment, so it never shows lobes or a squeeze on the way. shapeT = ms of music played (the clock stops
    when paused). Every setting is in RING_CONFIG */
 const RING_CONFIG = {
-  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 70, 73, 74, 75, 76, 78, 77],
-  holdMs: {0: 21000, 3: 16000, 4: 16000,
-           5: 16000, 6: 16000, 62: 16000, 41: 16000, 40: 16000, 44: 16000, 2: 16000, 33: 16000, 45: 16000, 46: 16000, 47: 16000, 42: 16000, 43: 16000, 48: 16000, 49: 16000, 50: 16000, 51: 16000, 52: 16000, 53: 16000, 54: 16000, 55: 16000, 56: 16000, 57: 16000, 58: 16000, 59: 16000, 60: 16000, 61: 16000, 7: 16000, 8: 16000, 63: 16000, 64: 16000, 65: 16000, 66: 16000, 67: 16000, 68: 16000, 69: 16000, 70: 16000, 72: 16000, 73: 16000, 74: 16000, 75: 16000, 76: 16000, 77: 16000, 78: 16000},
+
+  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 70, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106],
+
+  holdMs: {0: 22000, 3: 17000, 4: 17000,
+           5: 17000, 6: 17000, 62: 17000, 41: 17000, 40: 17000, 44: 17000, 2: 17000, 33: 17000, 45: 17000, 46: 17000, 47: 17000, 42: 17000, 43: 17000, 48: 17000, 49: 17000, 50: 17000, 51: 17000, 52: 17000, 53: 17000, 54: 17000, 55: 17000, 56: 17000, 57: 17000, 58: 17000, 59: 17000, 60: 17000, 61: 17000, 7: 17000, 8: 17000, 63: 17000, 64: 17000, 65: 17000, 66: 17000, 67: 17000, 68: 17000, 69: 17000, 70: 17000, 71: 17000, 72: 17000, 73: 17000, 74: 17000, 75: 17000, 76: 17000, 77: 17000, 78: 17000, 80: 17000, 81: 17000, 82: 17000, 83: 17000, 84: 17000, 85: 17000, 86: 17000, 87: 17000, 88: 17000, 89: 17000, 90: 17000, 91: 17000, 92: 17000, 93: 17000, 94: 17000, 95: 17000, 96: 17000, 97: 17000, 98: 17000, 99: 17000, 100: 17000, 79: 17000, 101: 17000, 102: 17000, 103: 17000, 104: 17000, 105: 17000, 106: 17000},
+
   fadeMs: 6250,
   circleSwell: .38,
   circleSwellMs: 7500,
-  circleStayMs: 12250,
+  circleStayMs: 13250,
   innerTurnMs: 0,
   outerTurnMs: 52000,
   innerJiggle: 1.15,
@@ -1490,7 +1497,8 @@ CORNERS[78] = (() => { const a = 1.083, b = 1.7525;
 CONCAVE[78] = 1;
 /* the card suits and the clover are made of rounds, points and stems; MARCH turns "is this point inside?" into the ring's outline -
    how far a line from the middle goes before it first leaves the shape */
-const MARCH = f => t => { const c = Math.cos(t), s = Math.sin(t); let a = 0, b;
+
+CORNERS[79] = [[.8, 1.895], [0, 1.45], [-.8, 1.895], [-1.3, -1.6], [0, -1.1], [1.3, -1.6]]; CONCAVE[79] = 1; PEAK[79] = 2.06; SQZ[79] = .8; SHARP[79] = 1; const MARCH = f => t => { const c = Math.cos(t), s = Math.sin(t); let a = 0, b;
   for (b = .02; b < 2.4 && f(b * c, b * s); b += .02) a = b;
   for (let i = 0; i < 16; i++) { const m = (a + b) / 2; if (f(m * c, m * s)) a = m; else b = m; } return a; };
 const DISC = (cu, cv, r) => (u, v) => (u - cu) * (u - cu) + (v - cv) * (v - cv) < r * r;
@@ -1511,6 +1519,78 @@ SHFN[74] = (() => { const fs = [DISC(0, 0, .9)];
 /* the WIDE DIAMOND (77): the diamond made wider */
 CORNERS[77] = [[2.06, 0], [0, 1.6], [-2.06, 0], [0, -1.6]];
 SHFN[65] = t => 1.58 + .48 * Math.cos(5 * t);
+
+const ROT = (V, a) => V.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+const NGON = (k, R, a0) => { const v = []; for (let i = 0; i < k; i++) { const a = a0 + i * 2 * Math.PI / k; v.push([R * Math.cos(a), R * Math.sin(a)]); } return v; };
+const ROUNDAT = (d, a, r) => t => { const c = d * Math.cos(t - a), s = d * Math.sin(t - a); return c + Math.sqrt(r * r - s * s); };
+const ELLIPSE = (A, B, a) => t => { const c = Math.cos(t - a), s = Math.sin(t - a); return A * B / Math.sqrt(B * B * c * c + A * A * s * s); };
+const PET = (n, a0, r0, r1, h) => { const v = []; for (let k = 0; k < n; k++) v.push(...SEGS(VESICA(a0 + k * 2 * Math.PI / n, r0, r1, h, 40))); return v; };
+const OUT = V => t => outlineAt(V, t), RAY = V => t => rayAt(V, t), FAR = (S, lo) => t => Math.max(lo, farAt(S, t));
+CORNERS[80] = (() => { const w = .54, L = Math.sqrt(2.06 * 2.06 - w * w), v = [];
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; v.push(...ROT([[L, -w], [L, w]], a), [2 * w * Math.cos(a + Math.PI / 6), 2 * w * Math.sin(a + Math.PI / 6)]); }
+  return v; })();
+SHFN[81] = t => 2.06 / Math.pow(Math.pow(Math.abs(Math.cos(t)), 2 / 3) + Math.pow(Math.abs(Math.sin(t)), 2 / 3), 1.5);
+CORNERS[82] = (() => { const v = [], d = 20 * Math.PI / 180, at = (a, r) => [r * Math.cos(a), r * Math.sin(a)];
+  for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; v.push(at(a - d, 2.06), at(a, 1.38), at(a + d, 2.06), at(a + Math.PI / 4, 1.05)); }
+  return v; })();
+CORNERS[84] = (() => { const v = [];
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, b = a + Math.PI / 4, m = a + Math.PI / 8;
+    for (let j = 0; j < 12; j++) { const q = j / 12, x = 2.06 * (Math.cos(a) + (Math.cos(b) - Math.cos(a)) * q), y = 2.06 * (Math.sin(a) + (Math.sin(b) - Math.sin(a)) * q), dip = 1.2 * q * (1 - q);
+      v.push([x - dip * Math.cos(m), y - dip * Math.sin(m)]); } }
+  return v; })();
+CORNERS[89] = STARK(8, 2.06, 1.115);
+CORNERS[95] = [[1.15, .75], [.55, 1.75], [-2.06, 0], [.55, -1.75], [1.15, -.75]];
+Object.assign(CONCAVE, {80: 1, 82: 1, 84: 1, 89: 1});
+
+const GEAR = (spokes, Rh) => { const v = [], P = (u, w, a) => [u * Math.cos(a) - w * Math.sin(a), u * Math.sin(a) + w * Math.cos(a)];
+  const BEZ = (A, C, B, n) => { for (let i = 1; i < n; i++) { const q = i / n, a = (1 - q) * (1 - q), b = 2 * q * (1 - q), c = q * q; v.push([a * A[0] + b * C[0] + c * B[0], a * A[1] + b * C[1] + c * B[1]]); } };
+  spokes.forEach((S, i) => {
+    const u0 = Math.sqrt(Rh * Rh - S.w0 * S.w0), u1 = S.arc ? Math.sqrt(S.R * S.R - S.w1 * S.w1) : S.R, wAt = u => S.w0 + (S.w1 - S.w0) * (u - u0) / (u1 - u0);
+    for (const sg of [-1, 1]) {
+      const root = P(u0, sg * S.w0, S.a), up = P(u0 + S.f, sg * wAt(u0 + S.f), S.a), hub = Math.atan2(root[1], root[0]) + sg * S.f / Rh, H = [Rh * Math.cos(hub), Rh * Math.sin(hub)];
+      if (sg < 0) { v.push(H); if (S.f) BEZ(H, root, up, 5); v.push(up); v.push(P(u1, -S.w1, S.a));
+        if (S.arc) { const c = Math.asin(S.w1 / S.R); for (let k = 1; k < 12; k++) { const t = S.a - c + 2 * c * k / 12; v.push([S.R * Math.cos(t), S.R * Math.sin(t)]); } }
+        v.push(P(u1, S.w1, S.a)); }
+      else { v.push(up); if (S.f) BEZ(up, root, H, 5); v.push(H); }
+    }
+    const nx = spokes[(i + 1) % spokes.length], t0 = Math.atan2(v[v.length - 1][1], v[v.length - 1][0]);
+    let t1 = Math.atan2(P(Math.sqrt(Rh * Rh - nx.w0 * nx.w0), -nx.w0, nx.a)[1], P(Math.sqrt(Rh * Rh - nx.w0 * nx.w0), -nx.w0, nx.a)[0]) - nx.f / Rh;
+    while (t1 < t0) t1 += 2 * Math.PI;
+    for (let k = 1; k < 10; k++) { const t = t0 + (t1 - t0) * k / 10; v.push([Rh * Math.cos(t), Rh * Math.sin(t)]); }
+  });
+  return v; };
+CORNERS[101] = GEAR([0, 1, 2, 3, 4, 5].map(k => ({a: k * Math.PI / 3, w0: .3, w1: .42, R: 2.06, arc: 1, f: .12})), 1.12);
+CORNERS[102] = GEAR([0, 1, 2, 3, 4].map(k => ({a: k * 2 * Math.PI / 5, w0: .34, w1: .64, R: 2.06, arc: 1, f: .14})), 1.22);
+CORNERS[103] = (() => { const v = [], Rv = 1.12, A = .4, B = .72, C = .78;
+  for (let k = 0; k < 6; k++) for (let j = 0; j < 60; j++) { const s = j / 60, t = (k * 60 + j - 15) * Math.PI / 180;
+    const r = s <= A ? 2.06 - .32 * Math.pow(s / A, 1.2) : s <= B ? Rv + (1.74 - Rv) * Math.sqrt(Math.max(0, 1 - Math.pow((s - A) / (B - A), 2))) : s <= C ? Rv : Rv + (2.06 - Rv) * Math.pow((s - C) / (1 - C), 2.5);
+    v.push([r * Math.cos(t), r * Math.sin(t)]); }
+  return v; })();
+CORNERS[104] = GEAR([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => ({a: k * Math.PI / 5, w0: .17, w1: .17, R: k % 2 ? 1.62 : Math.sqrt(2.06 * 2.06 - .17 * .17), arc: 0, f: 0})), 1.3);
+
+CORNERS[105] = (() => { const w = .5, L = Math.sqrt(2.06 * 2.06 - w * w); return [[L, w], [w, w], [w, L], [-w, L], [-w, w], [-L, w], [-L, -w], [-w, -w], [-w, -L], [w, -L], [w, -w], [L, -w]]; })();
+Object.assign(CONCAVE, {101: 1, 102: 1, 103: 1, 104: 1, 105: 1});
+const LAYF = {
+  83: [FAR(PET(4, 0, .3, 2.06, .5), .8), FAR(PET(4, Math.PI / 4, .6, 1.8, .42), .8)],
+  85: [OUT(NGON(4, 2.06, 0)), OUT(NGON(4, 2.06, Math.PI / 4))],
+  86: [t => 1.8 + .26 * Math.abs(Math.cos(6 * t)), t => 1.4 + .22 * Math.abs(Math.sin(6 * t))],
+  87: [OUT(NGON(8, 2.06, Math.PI / 8)), OUT(NGON(4, 2.06 * Math.cos(Math.PI / 8), 0))],
+  88: [OUT(NGON(8, 2.06, 0)), RAY(STARK(8, 2.06, 1.115))],
+  90: [OUT(NGON(8, 2.06, 0)), OUT(NGON(4, 2.06, 0)), OUT(NGON(4, 2.06, Math.PI / 4))],
+  91: [OUT(NGON(6, 2.06, 0)), OUT(NGON(3, 2.06, Math.PI / 3))],
+  92: [OUT(NGON(6, 2.06, 0)), OUT(NGON(3, 2.06, 0)), OUT(NGON(3, 2.06, Math.PI / 3))],
+  93: (() => { const X = 2.06 * Math.cos(Math.PI / 6), Y = 2.06 / 2;
+    return [OUT([[X, Y], [-.25, 0], [X, -Y]]), OUT([[-X, Y], [.25, 0], [-X, -Y]])]; })(),
+  94: [0, 1].map(o => t => Math.max(...[0, 1, 2].map(i => ROUNDAT(1, (2 * i + o) * Math.PI / 3, 1.06)(t)))),
+  96: [ELLIPSE(2.06, 1.05, Math.PI / 4), ELLIPSE(2.06, 1.05, -Math.PI / 4)],
+  97: [.32, 0, -.32].map(c => OUT([[c + 1.2, 0], [c, 2.0], [c - 1.2, 0], [c, -2.0]])),
+  98: [RAY(STARK(4, 2.06, .95)), RAY(ROT(STARK(4, 1.6, .85), Math.PI / 4))],
+  99: [OUT(NGON(4, 2.06, 0)), OUT(NGON(4, 1.85, Math.PI / 4)), () => 1.62],
+  100: [FAR(PET(3, 0, .2, 2.06, .54), .8), () => 1.32],
+
+  106: [1, -1].map(g => { const A = 55.7 * Math.PI / 180, B = 122.5 * Math.PI / 180; return OUT([[1.75 * Math.cos(A), -g * 1.75 * Math.sin(A)], [2.06 * Math.cos(B), -g * 2.06 * Math.sin(B)], [0, g * .25]]); })};
+for (const n in LAYF) SHFN[n] = t => Math.max(...LAYF[n].map(f => f(t)));
+for (let n = 80; n <= 106; n++) { PEAK[n] = 2.06; SQZ[n] = .8; SHARP[n] = 1; }
 for (const n of SHAPES) {
   const k0 = n === 62 ? 3 : n, seg = 2 * Math.PI / k0, P = new Float32Array(M1), f = SOFT[n] || 1;
   const side = t => { const local = ((t % seg) + seg) % seg; return Math.cos(Math.PI / k0) / Math.cos(local - Math.PI / k0); };
@@ -1529,12 +1609,19 @@ for (const n of SHAPES) {
 const SUB45 = XDIAMOND.map(V => { const P = new Float32Array(M1); for (let m = 0; m <= M; m++) P[m] = outlineAt(V, 2 * Math.PI * m / M) / 1.66; return P; });
 const LAYER = f => { const P = new Float32Array(M1); for (let m = 0; m <= M; m++) P[m] = f(2 * Math.PI * m / M) / 1.66; return P; };
 const SUBS = {45: SUB45, 67: VBARS.map(V => LAYER(t => outlineAt(V, t))), 68: XBARS.map(V => LAYER(t => outlineAt(V, t))), 49: [LAYER(() => 2.02), LAYER(t => rayAt(PENT, t))], 52: [LAYER(t => Math.max(1.16, farAt(PETSEG, t))), LAYER(() => 1.16)]};
+for (const n in LAYF) SUBS[n] = LAYF[n].map(LAYER);
+
+const NOINNER = {86: 0, 87: 0, 91: 0, 99: [0, 2], 100: 1};
+const NOIN = (n, p) => { const v = NOINNER[n]; return v === p || (Array.isArray(v) && v.indexOf(p) >= 0); };
+
 const INK = {}, ROOM = {0: 1, 3: 1, 4: .8, 5: 1, 6: 1, 7: 1, 8: 1, 62: 1, 41: 1, 40: 1, 44: 1, 2: 1, 33: 1, 45: 1, 46: 1, 47: 1, 42: 1, 43: 1, 48: 1, 49: 1, 50: 1, 51: 1, 52: 1, 53: 1, 54: 1, 55: 1, 56: 1, 57: 1, 58: 1, 59: 1, 60: 1, 61: 1, 7: 1, 8: 1, 63: 1, 64: 1, 65: 1, 66: 1, 67: 1, 68: 1, 69: 1, 70: 1, 71: 1, 72: 1, 73: 1, 74: 1, 75: 1, 76: 1, 77: 1, 78: 1};
 for (const n of [0, ...SHAPES]) {
   const s = n ? 1.66 * Math.min(...POLY[n]) : 1.66;               /* the outer ribbon at the middle of a side */
   INK[n] = SHARP[n] ? [.68, .84] : [1.04 / s, (s - .2) / s];
 }
-const SHAPEJIG = {0: .8, 3: 1.3, 4: 1.2, 5: 1.1, 6: 1, 7: .95, 8: .9, 62: 1.3, 41: 1.25, 40: 1.25, 44: 1.3, 2: .85, 33: 1.15, 45: 1.25, 46: 1.2, 47: 1.3, 42: 1.2, 43: 1.25, 48: 1.3, 49: 1.2, 50: 1.3, 51: 1.3, 52: 1.2, 53: 1.2, 54: 1.3, 55: 1.2, 56: 1.2, 57: 1.15, 58: 1.25, 59: 1.25, 60: 1.25, 61: 1.2, 63: 1.3, 64: 1.2, 65: 1.1, 66: 1.15, 67: 1.25, 68: 1.25, 69: 1.2, 70: 1.15, 71: 1.15, 72: 1.2, 73: 1.25, 74: 1.1, 75: 1.2, 76: 1.1, 77: 1.25, 78: 1.2};
+
+const SHAPEJIG = {0: .8, 3: 1.3, 4: 1.2, 5: 1.1, 6: 1, 7: .95, 8: .9, 62: 1.3, 41: 1.25, 40: 1.25, 44: 1.3, 2: .85, 33: 1.15, 45: 1.25, 46: 1.2, 47: 1.3, 42: 1.2, 43: 1.25, 48: 1.3, 49: 1.2, 50: 1.3, 51: 1.3, 52: 1.2, 53: 1.2, 54: 1.3, 55: 1.2, 56: 1.2, 57: 1.15, 58: 1.25, 59: 1.25, 60: 1.25, 61: 1.2, 63: 1.3, 64: 1.2, 65: 1.1, 66: 1.15, 67: 1.25, 68: 1.25, 69: 1.2, 70: 1.15, 71: 1.15, 72: 1.2, 73: 1.25, 74: 1.1, 75: 1.2, 76: 1.1, 77: 1.25, 78: 1.2, 79: 1.25}; ROOM[79] = 1;
+for (let n = 80; n <= 106; n++) { ROOM[n] = 1; SHAPEJIG[n] = 1.2; }
 let shapeT = 0, clockAt = 0, SHN = 6, SHP = 1;          /* the shape it mostly is now (for the stroke weight) and how much polygon it is: 1 .. 0 round */
 const ONES = new Float32Array(M1).fill(1);  /* the circle */
 const SHI = new Float32Array(M1), OJ = new Float32Array(M1), OMIN = new Float32Array(M1);   /* the shape as the inner ring takes it; the outer ring's share of the voice; its innermost line */
@@ -1554,10 +1641,14 @@ const FAMILY = {2: "r", 33: "r", 4: "r", 5: "r", 6: "r", 7: "r", 8: "r", 64: "r"
    - RELATIVES (a shape and the ones made from it) at least 4 apart, across the end of a round too; never two of a FAMILY back to back.
    Seeded by the round's number, so two devices play the same order. */
 const NEWEST = [];
-const ROUND0 = [0, 3, 4, 44, 41, 33, 54, 5, 50, 53, 2, 62, 6, 42, 55, 63, 7, 58, 46, 65, 69, 73, 51, 77, 8, 43, 52, 60, 57, 66, 40, 48, 64, 56, 75, 70, 59, 74, 61, 78, 67, 76, 45, 47, 68];
+const ROUND0 = [0, 2, 3, 4, 42, 43, 40, 77, 41, 95, 53, 5, 6, 7, 8, 84, 87, 33, 54, 55, 56, 69, 57, 70, 58, 59, 67, 61, 60, 79, 93, 106, 97, 78, 105, 73, 80, 68, 44, 81, 48, 82, 45, 62, 91, 51, 50, 46, 85, 47, 98, 89, 65, 96, 74, 75, 76, 66, 63, 52, 100, 83, 86, 94, 64, 101, 102, 104, 103, 99];
 const CURVE = {0: 1, 2: 1, 33: 1, 52: 1, 63: 1, 65: 1, 74: 1, 75: 1, 76: 1};
 const KIN = [[4, 42, 43, 68, 73, 78], [40, 41, 77], [0, 2, 65, 74, 76], [66, 75], [3, 45, 51, 54, 62], [5, 69], [6, 57], [7, 70],
-  [58, 59, 67, 68], [44, 46, 47, 48, 50]];
+  [58, 59, 67, 68], [44, 46, 47, 48, 50],
+  [78, 73, 80], [44, 81, 82, 98], [46, 85, 99], [47, 89, 98], [6, 91], [60, 79, 93, 106], [0, 86, 94], [40, 95, 97], [2, 96], [52, 83, 100],
+  [64, 101, 102, 103, 104], [63, 103], [78, 105, 42], [45, 106]];
+Object.assign(FAMILY, {80: "s", 81: "s", 82: "s", 83: "s", 84: "r", 85: "s", 86: "r", 87: "r", 88: "s", 89: "s", 90: "r", 91: "r", 92: "s", 94: "r", 96: "i", 98: "s", 99: "r", 100: "i", 101: "r", 102: "r", 103: "s", 104: "r"});
+Object.assign(CURVE, {81: 1, 83: 1, 86: 1, 94: 1, 96: 1, 100: 1, 103: 1});
 const LOOPS = (() => {
   const fam = n => FAMILY[n] || "a", others = RING_CONFIG.order.filter(n => n), out = [], N = others.length + 1, RN = 24;
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -1600,6 +1691,7 @@ const LOOPS = (() => {
   };
   for (let r = 0; r < RN; r++) {
     let L = null;
+
     if (r === 0 && ROUND0.length === N && others.every(function (n) { return ROUND0.indexOf(n) > 0; })) L = ROUND0.slice();
     for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd(1009 + r * 7919 + tr * 104729), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap);
     out.push(L || [0].concat(others));
@@ -1607,16 +1699,20 @@ const LOOPS = (() => {
   return out;
 })();
 /* the whole round: the loops one after another, then again. SEQT = when each shape starts */
+
+const SHUF = 1e10;
 const SEQ = [], SEQT = [];
-let CYC = 0;
+let CYC = 0, MELT = null;
 for (const L of LOOPS) for (const n of L) { SEQT.push(CYC); SEQ.push(n); CYC += RING_CONFIG.holdMs[n] + RING_CONFIG.fadeMs; }
 function shapeAt(t) {
   const ease = q => .5 - .5 * Math.cos(Math.PI * q), F = RING_CONFIG.fadeMs, N = SEQ.length;
   /* which shape now is found by halving (SEQT = when each starts); never a shape twice in a row */
-  let u = t % CYC, j = 0, hi = N - 1;
+
+  const C1 = SEQT[LOOPS[0].length];
+  let u = t >= SHUF ? C1 + (t - SHUF) % (CYC - C1) : t % CYC, j = 0, hi = N - 1;
   while (j < hi) { const m = (j + hi + 1) >> 1; if (SEQT[m] <= u) j = m; else hi = m - 1; }
   u -= SEQT[j];
-  const a = SEQ[j], b = SEQ[(j + 1) % N], h = RING_CONFIG.holdMs[a];
+  const a = SEQ[j], b = SEQ[j + 1 < N ? j + 1 : t >= SHUF ? LOOPS[0].length : 0], h = RING_CONFIG.holdMs[a];
   const q = u < h ? 0 : ease(Math.min(1, (u - h) / F));
   /* the circle: the swell starts WITH the change into the circle - out slowly, stays out a moment, back in, then a
      plain circle a little before it changes. e = how long since the change into the circle began */
@@ -1631,6 +1727,30 @@ function shapeAt(t) {
   SHKA = (1 - q) * INK[a][0] + q * INK[b][0]; SHKB = (1 - q) * INK[a][1] + q * INK[b][1];
   SHR = (1 - q) * ROOM[a] + q * ROOM[b];
   SHN = (q < .5 ? a : b) || a || b;
+  if (MELT) {
+    const p = (performance.now() - MELT.at) / 1400;
+    if (p >= 1) { MELT = null; return; }
+    const e = ease(p), M = MELT, to = MELT.to, mx = (x, y) => x + (y - x) * e;
+    for (let i = 0; i < M1; i++) to[i] = SHA[i] + (SHB[i] - SHA[i]) * SHQ;
+    SHNB = SHQ < .5 ? SHNA : SHNB; SHNA = 0; SHA = M.o; SHB = to; SHQ = e;
+    SHZ = mx(M.z, SHZ); SHP = mx(M.p, SHP); SHT = mx(M.t, SHT); SHJ = mx(M.j, SHJ); SHKA = mx(M.ka, SHKA); SHKB = mx(M.kb, SHKB); SHR = mx(M.r, SHR); SHE = mx(M.e, SHE);
+  }
+}
+
+function ringTo(st, seen) {
+  if (seen && Math.abs(st - shapeT) > 3000) {
+    const o = new Float32Array(M1); for (let i = 0; i < M1; i++) o[i] = SHA[i] + (SHB[i] - SHA[i]) * SHQ;
+    MELT = {at: performance.now(), o: o, to: new Float32Array(M1), z: SHZ, p: SHP, t: SHT, j: SHJ, ka: SHKA, kb: SHKB, r: SHR, e: SHE};
+  }
+  shapeT = st; shapeAt(shapeT);
+}
+
+function shufTo(on, first) {
+  const C1 = LOOPS[0].length, T = shapeT >= SHUF ? SEQT[C1] + (shapeT - SHUF) % (CYC - SEQT[C1]) : shapeT % CYC;
+  let j = 0; while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
+  const u = T - SEQT[j], r = 1 + Math.floor(Math.random() * (LOOPS.length - 2)), R = LOOPS[0].length;
+  if (on) return SHUF + SEQT[r * R + (first ? 0 : Math.max(0, LOOPS[r].indexOf(SEQ[j])))] - SEQT[C1] + (first ? 0 : u);
+  return SEQT[Math.max(0, LOOPS[0].indexOf(SEQ[j]))] + u;
 }
 shapeAt(0);
 const ECH = [], ECHO_MS = 800;
@@ -1731,9 +1851,14 @@ function handle(m) {
   else if (m.t === "v") { reading(m.v); kick(); }
   else if (m.t === "sync") {
     const age = m.live ? Math.max(0, Math.min(10000, Date.now() - (m.at || Date.now()))) : 0, st = m.st + age;
-    if (Math.abs(st - shapeT) > 400) { shapeT = st; shapeAt(shapeT); }
+    if (Math.abs(st - shapeT) > 400) ringTo(st, running && !m.back);
+    if (m.back) spinV = m.sv || spinV;
     const sp = m.sp + (m.live ? spinV * age / 1000 : 0), d = ((sp - spin) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
     if (Math.abs(d) > .05) spin = (spin + d + 2 * Math.PI) % (2 * Math.PI);
+  }
+  else if (m.t === "shuf") {
+    const st = shufTo(m.on, m.first); ringTo(st, running); if (!running) draw(); else kick();
+    self.postMessage({t: "clock", st: shapeT, sp: spin, sv: spinV, at: Date.now(), set: true});
   }
   else if (m.t === "col") {
     IV.length = 0; bassSlow = -1; hitRate = 0; style = styleNext = "mix";   /* a new song - learn what it is like afresh */
@@ -1980,6 +2105,7 @@ function draw() {
   for (let ly = 0; ly < LAYERS; ly++) {
   const SA = SUBS[SHNA] ? SUBS[SHNA][Math.min(ly, nA - 1)] : SHA, SB = SUBS[SHNB] ? SUBS[SHNB][Math.min(ly, nB - 1)] : SHB, sq = SHQ;
   const LA = !ly || (ly < nA && ly < nB) ? 1 : ly < nA ? 1 - SHQ : SHQ;
+  const INV = (NOIN(SHNA, Math.min(ly, nA - 1)) ? 0 : 1 - SHQ) + (NOIN(SHNB, Math.min(ly, nB - 1)) ? 0 : SHQ);
 
   const ojk = RING_CONFIG.outerJiggle * RING_CONFIG.innerJiggle * SHJ;
   /* OMIN = the outer ring's
@@ -2039,32 +2165,34 @@ function draw() {
     x.save(); x.clip(cp, "evenodd");
   }
   for (const W of WAV) {
+    const LW = W.r0 >= 1.6 ? LA : LA * INV;
+    if (!LW) continue;
     if (W.kind === "ribbon") {
       const outer = W.wg > 0, wide = outer ? 1 : 1 + .3 * vox, lit = outer ? 1 + .12 * hit : 1 + .25 * vox;   /* the outer one keeps its size */
       const cw = outer && RING_CONFIG.cornerWeighting ? 1 + .25 * SHP : 1;   /* heavier while a polygon (off unless turned on) */
       const core = ptsOf(W, 0);
       x.strokeStyle = g0;
       if (outer && RING_CONFIG.afterimage && spinV > .01) {        /* a faint copy trailing the turn */
-        x.globalAlpha = LA * .12; x.lineWidth = R * .06; x.stroke(ptsOf(W, 0, 1, spin - spinV * RING_CONFIG.afterimageMs / 1000));
+        x.globalAlpha = LW * .12; x.lineWidth = R * .06; x.stroke(ptsOf(W, 0, 1, spin - spinV * RING_CONFIG.afterimageMs / 1000));
       }
       if (!outer || RING_CONFIG.glow) {
-        x.globalAlpha = LA * .18 * lit; x.lineWidth = R * .26 * wide * cw; x.stroke(core);   /* the soft glowing band */
-        x.globalAlpha = LA * .26 * lit; x.lineWidth = R * .14 * wide * cw; x.stroke(core);
+        x.globalAlpha = LW * .18 * lit; x.lineWidth = R * .26 * wide * cw; x.stroke(core);   /* the soft glowing band */
+        x.globalAlpha = LW * .26 * lit; x.lineWidth = R * .14 * wide * cw; x.stroke(core);
       }
-      x.globalAlpha = LA * .4; x.lineWidth = R * .075 * cw; x.stroke(core);
+      x.globalAlpha = LW * .4; x.lineWidth = R * .075 * cw; x.stroke(core);
       const c1 = ptsOf(W, -.022), c2 = ptsOf(W, .022);              /* two bright strands at its heart */
-      x.globalAlpha = LA * .45; x.lineWidth = R * .035; x.stroke(c1); x.stroke(c2);
-      x.strokeStyle = g4; x.globalAlpha = LA * .8; x.lineWidth = Math.max(px1, R * .013); x.stroke(c1); x.stroke(c2);
+      x.globalAlpha = LW * .45; x.lineWidth = R * .035; x.stroke(c1); x.stroke(c2);
+      x.strokeStyle = g4; x.globalAlpha = LW * .8; x.lineWidth = Math.max(px1, R * .013); x.stroke(c1); x.stroke(c2);
       x.strokeStyle = g2;                                          /* fine lines running along it */
-      for (const o of [-.085, -.062, -.045, .045, .062, .085]) { x.globalAlpha = LA * .55; x.lineWidth = px1; x.stroke(ptsOf(W, o)); }
+      for (const o of [-.085, -.062, -.045, .045, .062, .085]) { x.globalAlpha = LW * .55; x.lineWidth = px1; x.stroke(ptsOf(W, o)); }
       if (!outer && RING_CONFIG.innerTicks === "dashes" && x.setLineDash) {   /* dashes turning with the inner hexagon, so its turn shows */
-        x.setLineDash([R * .05, R * .065]); x.strokeStyle = g4; x.globalAlpha = LA * .45; x.lineWidth = Math.max(px1, R * .012);
+        x.setLineDash([R * .05, R * .065]); x.strokeStyle = g4; x.globalAlpha = LW * .45; x.lineWidth = Math.max(px1, R * .012);
         x.stroke(core); x.setLineDash([]);
       }
     } else {
       const pth = ptsOf(W, 0);
-      x.strokeStyle = g0; x.globalAlpha = LA * .16; x.lineWidth = R * .035; x.stroke(pth);
-      x.strokeStyle = g2; x.globalAlpha = LA * .58; x.lineWidth = px1; x.stroke(pth);
+      x.strokeStyle = g0; x.globalAlpha = LW * .16; x.lineWidth = R * .035; x.stroke(pth);
+      x.strokeStyle = g2; x.globalAlpha = LW * .58; x.lineWidth = px1; x.stroke(pth);
     }
   }
   x.restore();
@@ -2377,10 +2505,8 @@ const keyOf = s => s.p + "/" + s.file;
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} pushPrefs(); }
 function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 /* the page's own settings, kept in the new-phone backup */
-const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare"];
-/* when a freeze over 2 s ends, a line goes into Carmen Musicum backup/.freezes.txt (N.freezeNote -> Slow.java)
-   next to what Android's threads were doing: how long, which screen, the last call to Android (NLAST) and the
-   page's size. The page no longer samples itself (Chrome's JavaScript sampler) - sampling only made heat. */
+const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare", "mm_shapeshuf"];
+
 let PROF = null;
 function profStart() {}   /* the sampler is off - sampling every 10 ms only made heat;
                              a freeze is still written down (head line + page size), just without the samples */
@@ -3269,9 +3395,20 @@ window.onNative = st => { if (!dragging) apply(st); };
 function apply(st) {
   if (st && st.remote && st.ring && RW.w) {
     const age = st.ringNow && st.gotAt ? Math.max(0, Math.min(10000, +st.ringNow - (+st.ring.at || 0))) : -1;
-    RW.w.postMessage({t: "sync", st: +st.ring.st || 0, sp: +st.ring.sp || 0, at: age >= 0 ? +st.gotAt - age : +st.ring.at || 0, live: !!st.playing});
+    const c = {st: +st.ring.st || 0, sp: +st.ring.sp || 0, at: age >= 0 ? +st.gotAt - age : +st.ring.at || 0};
+    if (Date.now() > RCLK.held || (c.st >= SHUF) === (RCLK.st >= SHUF)) {
+      rclkSet(c, !!st.playing);
+      RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: !!st.playing});
+    }
   }
-  if (st && !st.remote) rclkPlaying(!!st.playing);
+
+  if (st && !st.remote && st.ring && RW.w) {
+    const moved = RCLK.v !== st.ring.v && Date.now() > RCLK.held;
+    if (moved || !RW.live) rclkSet(st.ring, !!st.playing);
+    if (moved && RCLK.v >= 0) RW.w.postMessage({t: "sync", st: +st.ring.st, sp: +st.ring.sp, at: +st.ring.at, live: !!st.playing});
+    if (moved || RCLK.v < 0) RCLK.v = st.ring.v;
+  }
+  rclkPlaying(!!(st && st.playing));
   ST = st || {}; stAt = performance.now();
   const s = ST.key ? KEYS.get(ST.key) || null : null;
   if (s !== cur) { cur = s; if (s) showSong(s); markOn(); idle(loadPlays, 2000); }     /* play counts when free */
@@ -3378,6 +3515,7 @@ function syncPlay() {
     $("#mplay").setAttribute("aria-label", p ? "Pause" : "Play"); $("#nplay").setAttribute("aria-label", p ? "Pause" : "Play"); $("#karplay").setAttribute("aria-label", p ? "Pause" : "Play");
     $("#disc").classList.toggle("go", p);
     document.body.classList.toggle("playing", p);           /* the bars on the playing song move only while it plays */
+    if (p) try { if ($("#now").classList.contains("show")) gxSync(false); } catch (e) {}
   }
   ringWake();
   const r = ST.repeat || "off", b = $("#rep");
@@ -4855,9 +4993,43 @@ function andromeda(T, tint) {
 }
 /* a supernova now and then (see .gxs .sn) - every 2.5 to 11 minutes, mostly in an arm, sometimes out in the disc, somewhere
    new each time; only while the player is open and a song plays (otherwise it just waits for the next turn) */
+
 let snTimer = 0;
-/* a supernova every 2 - 5 minutes, only somewhere you can see it - not behind the record, the black band or the song name */
-const supernovaSoon = ms => { clearTimeout(snTimer); snTimer = setTimeout(supernova, ms || 120000 + Math.random() * 180000); };
+const SN_EPOCH = Date.UTC(2026, 11, 20), SN_SLOT = 210000;
+function snRand(seed) {
+  let a = seed >>> 0;
+  return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const snAt = k => SN_EPOCH + k * SN_SLOT + snRand(k * 7919 + 13)() * 90000;
+
+const SN_REFS = [{W: 400, H: 880, cx: 200, cy: 312, rr: 76.5, D: 836, t: [42, 554, 358, 642]},
+  {W: 1268, H: 800, cx: 349, cy: 420, rr: 88, D: 1458, t: [731, 262, 1210, 351]},
+  {W: 788, H: 1280, cx: 394, cy: 512, rr: 110, D: 1379, t: [42, 953, 746, 1041]}];
+function snRefSeen(R, dx, dy, th) {
+  const c = Math.cos(th), s = Math.sin(th), x = R.cx + (dx * c - dy * s) * R.D, y = R.cy + (dx * s + dy * c) * R.D;
+  const m = Math.min(R.W, R.H) * .06, d = Math.hypot(x - R.cx, y - R.cy);
+  return x > m && x < R.W - m && y > m && y < R.H - m && (d > R.rr * 1.3 && d < R.rr * 2.55 || d > R.rr * 3.6)
+    && !(x > R.t[0] && x < R.t[2] && y > R.t[1] && y < R.t[3]);
+}
+const supernovaSoon = () => { clearTimeout(snTimer);
+  const now = Date.now(); let k = Math.floor((now - SN_EPOCH) / SN_SLOT) - 1; while (snAt(k) <= now) k++;
+  snTimer = setTimeout(function () { supernova(k); }, snAt(k) - now); };
+
+const GX_TURN = 415000;
+let gxCatch = 0;
+function gxSync(jump) {
+  const s = $("#nowgx .gxs"); if (!s || !s.getAnimations) return;
+  const an = s.getAnimations().find(function (a) { return a.animationName === "gxspin"; }); if (!an) return;
+  clearTimeout(gxCatch); an.playbackRate = 1;
+  const want = ((Date.now() - SN_EPOCH) % GX_TURN + GX_TURN) % GX_TURN, cur = ((Number(an.currentTime) || 0) % GX_TURN + GX_TURN) % GX_TURN;
+  let d = want - cur; if (d < 0) d += GX_TURN;
+  if (d < 250 || d > GX_TURN - 250) return;
+  if (jump) { an.currentTime = want; return; }
+  const ahead = d > GX_TURN / 2, gap = ahead ? GX_TURN - d : d;
+  an.playbackRate = ahead ? .5 : 3;
+  gxCatch = setTimeout(function () { an.playbackRate = 1; if (an.playState === "running") gxSync(false); }, ahead ? gap * 2 : gap / 2);
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden && $("#now").classList.contains("show")) gxSync(true); });
 function snView() {
   const B = $("#nowgx"), cs = getComputedStyle(B), br = B.getBoundingClientRect();
   const gx = parseFloat(cs.getPropertyValue("--gx")) || B.offsetWidth / 2, gy = parseFloat(cs.getPropertyValue("--gy")) || B.offsetHeight * .4;
@@ -4871,36 +5043,43 @@ function snView() {
 const snSeen = (V, x, y) => { const d = Math.hypot(x - V.cx, y - V.cy);
   return x > V.m && x < V.W - V.m && y > V.m && y < V.H - V.m && (d > V.r0 && d < V.r1 || d > V.r2)
     && !(V.t && x > V.t.left - 30 && x < V.t.right + 30 && y > V.t.top - 30 && y < V.t.bottom + 30); };
-function supernova() {
-  const box = $("#nowgx .gxs");
-  if (!box || document.hidden || !$("#now").classList.contains("show") || !document.body.classList.contains("playing")) { supernovaSoon(15000); return; }
+function supernova(sk) {
   supernovaSoon();
+  const box = $("#nowgx .gxs");
+  if (!box || Date.now() - snAt(sk) > 8000 || document.hidden || !$("#now").classList.contains("show") || !document.body.classList.contains("playing")) return;
+  const seed = sk * 104729 + 7, Rk = snRand(seed), Rp = snRand(seed + 1), Rf = snRand(seed + 2), Rl = snRand(seed + 3);
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const D = box.offsetWidth; if (!D) return;
   const V = snView();
-  if (GXA && Math.random() < .3 && supernovaFar(V)) return;
+
+  if (GXA && Rk() < .3 && supernovaFar(V, Rf, Rl)) return;
+
   const h = D / 2, Rg = h * .96, el = document.createElement("i"), probe = document.createElement("i");
   probe.style.cssText = "position:absolute;left:0;top:0;width:0;height:0";
   box.appendChild(probe);
-  let x = 0, y = 0, ok = false;
-  for (let t = 0; t < 40 && !ok; t++) {
-    const k = ARMPICK(Math.random()), lo = Math.max(ARM_IN[k], .1), u = lo + (.98 - lo) * Math.random();
-    const a = Math.random() < .8 ? mwTh(k, u) + (Math.random() - .5) * .1 : Math.random() * 6.2832;
+  let x = 0, y = 0, ok = false; const best = [null, null];
+  const th = -2 * Math.PI * (((Date.now() - SN_EPOCH) % GX_TURN + GX_TURN) % GX_TURN) / GX_TURN;
+  for (let t = 0; t < 60 && !ok; t++) {
+    const k = ARMPICK(Rp()), lo = Math.max(ARM_IN[k], .1), u = lo + (.98 - lo) * Rp();
+    const a = Rp() < .8 ? mwTh(k, u) + (Rp() - .5) * .1 : Rp() * 6.2832;
     x = h + Math.cos(a) * u * Rg; y = h + Math.sin(a) * u * Rg;
     probe.style.left = x.toFixed(1) + "px"; probe.style.top = y.toFixed(1) + "px";
-    const p = probe.getBoundingClientRect();
-    ok = snSeen(V, p.left, p.top);
+    const p = probe.getBoundingClientRect(), seen = snSeen(V, p.left, p.top);
+    if (!seen) continue;
+    const dx = (x - h) / D, dy = (y - h) / D, onPhone = snRefSeen(SN_REFS[0], dx, dy, th);
+    ok = onPhone && snRefSeen(SN_REFS[1], dx, dy, th) && snRefSeen(SN_REFS[2], dx, dy, th);
+    if (!ok) { const i = onPhone ? 0 : 1; if (!best[i]) best[i] = [x, y]; }
   }
   probe.remove();
-  if (!ok) { supernovaSoon(15000); return; }
-  snBurst(box, x, y, D * .16);
+  if (!ok) { const b = best[0] || best[1]; if (!b) return; x = b[0]; y = b[1]; }
+  snBurst(box, x, y, D * .16, Rl);
 }
-/* the real kinds: Type II (most of them), Type Ia, Type Ib/c (a third of those a hypernova) and a Crab-like one - each its own colours,
-   light curve and size, then a remnant that lingers 50 - 130 s, the stronger the longer */
+
 const SNK = [["ii", .55], ["ia", .25], ["ibc", .12], ["crab", .08]];
-function snBurst(parent, x, y, base) {
-  let r = Math.random(), k = "ii"; for (const [n, w] of SNK) { if ((r -= w) < 0) { k = n; break; } }
-  const q = Math.random(), hyper = k === "ibc" && Math.random() < .33;
+function snBurst(parent, x, y, base, rng) {
+  rng = rng || Math.random;
+  let r = rng(), k = "ii"; for (const [n, w] of SNK) { if ((r -= w) < 0) { k = n; break; } }
+  const q = rng(), hyper = k === "ibc" && rng() < .33;
   const p = hyper ? 1.55 + .2 * q : k === "ia" ? .85 + .15 * q : k === "ibc" ? .5 + .4 * q : k === "crab" ? .45 + .35 * q : .35 + .8 * q * q * q;   /* power: II mostly small, a few huge */
   const sz = Math.max(10, Math.round(base * p));
   const fl = (k === "ia" ? 8 : k === "ibc" ? (hyper ? 13 : 6.5) : k === "crab" ? 10 : 12) * (.8 + .3 * Math.min(p, 1.2));   /* the flash, s */
@@ -4913,19 +5092,19 @@ function snBurst(parent, x, y, base) {
      "snh" + k, fl, p > .9 ? "snb" : "");
   mk("radial-gradient(circle closest-side,rgba(" + C[0] + ",.9) 0,rgba(" + C[0] + ",.7) 22%,rgba(" + C[1] + ",.45) 48%,rgba(" + C[1] + ",.14) 76%,transparent 100%)", "snc" + k, fl * 1.15, "");
   /* the remnant */
-  const rd = Math.min(130, Math.max(50, 50 + 80 * Math.min(1, (p - .35) / .8) + (Math.random() - .5) * 16));
+  const rd = Math.min(130, Math.max(50, 50 + 80 * Math.min(1, (p - .35) / .8) + (rng() - .5) * 16));
   const disp = Math.round(sz * (k === "crab" ? 1.05 : 1.45)), dpr = Math.min(2, window.devicePixelRatio || 1);
   const n = Math.max(32, Math.min(320, Math.round(disp * dpr)));
   const cv = document.createElement("canvas"); cv.width = cv.height = n; cv.className = "snr";
   cv.style.cssText = "left:" + x.toFixed(1) + "px;top:" + y.toFixed(1) + "px;width:" + disp + "px;height:" + disp + "px;margin:" + (-disp / 2) + "px 0 0 " + (-disp / 2) + "px;"
     + "animation:snrem " + rd.toFixed(1) + "s linear " + (fl * .35).toFixed(1) + "s forwards";
-  try { snRemnant(cv.getContext("2d"), n, k, hyper); } catch (e) { return; }
+  try { snRemnant(cv.getContext("2d"), n, k, hyper, rng); } catch (e) { return; }
   cv.addEventListener("animationend", () => cv.remove(), {once: true});
   parent.appendChild(cv);
 }
 /* the remnant: soft clouds of gas, blurred - no threads */
-function snRemnant(g, n, k, hyper) {
-  const c = n / 2, R = n * .34, TAU = 6.2832, rnd = Math.random;
+function snRemnant(g, n, k, hyper, rng) {
+  const c = n / 2, R = n * .34, TAU = 6.2832, rnd = rng || Math.random;
   g.globalCompositeOperation = "lighter"; g.lineCap = "round";
   const sx = 1 + (rnd() - .5) * (k === "ia" ? .06 : .24), rot = rnd() * TAU, bright = rnd() * TAU;   /* a little lopsided, one side brighter */
   g.translate(c, c); g.rotate(rot); g.scale(sx, 1 / sx);
@@ -4956,21 +5135,21 @@ function snRemnant(g, n, k, hyper) {
     puff(.25, .85, 24, ["255,150,80", "255,110,70", "255,186,120"], .22, .16);
   }
 }
-function supernovaFar(V) {
+function supernovaFar(V, R, Rl) {
   const far = $("#nowgx"); if (!far || !GXA) return false;
   const G = GXA, el = document.createElement("i");
   let x, y, sz, ok = false;
   for (let t = 0; t < 12 && !ok; t++) {
-  const q = Math.random();
-  if (q < .45) { const u = (Math.random() - .5) * 1.4 * G.A, v = (Math.random() - .5) * 1.4 * G.A * G.inc;          /* in Andromeda's disc */
-    x = G.ax + u * Math.cos(G.rot) - v * Math.sin(G.rot); y = G.ay + u * Math.sin(G.rot) + v * Math.cos(G.rot); sz = G.A * (.18 + .12 * Math.random()); }
-  else if (q < .7) { x = G.lx + (Math.random() - .5) * G.Lr * 1.6; y = G.ly + (Math.random() - .5) * G.Lr; sz = G.Lr * (.7 + .5 * Math.random()); }   /* the LMC */
-  else if (q < .82) { x = G.sx + (Math.random() - .5) * G.Lr * .8; y = G.sy + (Math.random() - .5) * G.Lr * .4; sz = G.Lr * (.5 + .4 * Math.random()); }   /* the SMC */
-  else { x = G.w * (.06 + .88 * Math.random()); y = G.h * (.05 + .55 * Math.random()); sz = Math.min(G.w, G.h) * (.025 + .02 * Math.random()); }   /* far off */
+  const q = R();
+  if (q < .45) { const u = (R() - .5) * 1.4 * G.A, v = (R() - .5) * 1.4 * G.A * G.inc;
+    x = G.ax + u * Math.cos(G.rot) - v * Math.sin(G.rot); y = G.ay + u * Math.sin(G.rot) + v * Math.cos(G.rot); sz = G.A * (.18 + .12 * R()); }
+  else if (q < .7) { x = G.lx + (R() - .5) * G.Lr * 1.6; y = G.ly + (R() - .5) * G.Lr; sz = G.Lr * (.7 + .5 * R()); }
+  else if (q < .82) { x = G.sx + (R() - .5) * G.Lr * .8; y = G.sy + (R() - .5) * G.Lr * .4; sz = G.Lr * (.5 + .4 * R()); }
+  else { x = G.w * (.06 + .88 * R()); y = G.h * (.05 + .55 * R()); sz = Math.min(G.w, G.h) * (.025 + .02 * R()); }
   ok = snSeen(V, V.br.left + x, V.br.top + y);
   }
   if (!ok) return false;
-  snBurst(far, x, y, sz * 1.85);
+  snBurst(far, x, y, sz * 1.85, Rl);
   return true;
 }
 supernovaSoon();
@@ -4990,7 +5169,8 @@ function glowFor(pal) {
 let glowAt = 0;
 function ringMsg(m) {
   if (m && m.t === "clock") {
-    RCLK.st = m.st; RCLK.sp = m.sp; RCLK.at = m.at; RCLK.sv = m.sv || RCLK.sv; RCLK.run = true;
+    if (m.set) { rclkSet(m, RCLK.run); RCLK.held = Date.now() + 3000; if (N && N.ringSet) try { N.ringSet(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} return; }
+    rclkSet(m, true);
     if (N && N.ringClock && !(typeof CX !== "undefined" && CX.remote)) { try { N.ringClock(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} }
     return;
   }
@@ -5084,21 +5264,35 @@ function pollStop() { if (RW.poll) { clearInterval(RW.poll); RW.poll = 0; } }
 function ringStart() {
   vizOK = !!N && N.micAllowed();
   ringThread(); sizeRing();
-  if (RCLK.halted && RW.w && !(typeof CX !== "undefined" && CX.remote)) {
-    RCLK.halted = false; const c = rclkNow(); RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false});
+
+  if (RCLK.halted && RW.w && ringVisible()) {
+    RCLK.halted = false;
+    if (N && N.ringNow && !(typeof CX !== "undefined" && CX.remote)) try { const j = JSON.parse(N.ringNow()); rclkSet(j, RCLK.run); } catch (e) {}
+    const c = rclkNow(); RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false, back: true, sv: RCLK.run ? RING_TURN : 0});
   }
   const live = vizOK && !!ST.playing && !RING.off && ringVisible() && !calm.matches;
   if (live !== RW.live) { RW.live = live; RW.w.postMessage({t: "live", on: live}); }
   if (live) pollStart(); else pollStop();
 }
 
-const RCLK = {st: 0, sp: 0, at: Date.now(), sv: 0, run: false};
-function rclkNow() { const dt = RCLK.run ? Math.max(0, Date.now() - RCLK.at) : 0; return {st: RCLK.st + dt, sp: (RCLK.sp + RCLK.sv * dt / 1000) % (2 * Math.PI), at: Date.now()}; }
+const SHUF = 1e10, RING_TURN = 2 * Math.PI / 52;
+const RCLK = {st: 0, sp: 0, at: Date.now(), run: false, halted: true, v: -1, held: 0};
+function rclkSet(c, run) { RCLK.st = +c.st || 0; RCLK.sp = +c.sp || 0; RCLK.at = +c.at || Date.now(); RCLK.run = !!run; shapesLook(); }
+function rclkNow() { const dt = RCLK.run ? Math.max(0, Date.now() - RCLK.at) : 0; return {st: RCLK.st + dt, sp: (RCLK.sp + RING_TURN * dt / 1000) % (2 * Math.PI), at: Date.now()}; }
 function rclkPlaying(p) { if (!!p === RCLK.run) return; const c = rclkNow(); RCLK.st = c.st; RCLK.sp = c.sp; RCLK.at = c.at; RCLK.run = !!p; }
-setInterval(() => {
-  if (RW.live || !RCLK.run || (typeof CX !== "undefined" && CX.remote) || !N || !N.ringClock) return;
-  try { N.ringClock(JSON.stringify(rclkNow())); } catch (e) {}
-}, 2000);
+
+let shufSeen = false;
+function shapesLook() {
+  const on = RCLK.st >= SHUF, b = $("#shapeBtn"); if (!b || b.getAttribute("aria-pressed") === String(on)) return;
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "Shapes shuffled" : "Shuffle shapes"; store("mm_shapeshuf", on);
+}
+function shapesShuffle(on, say) {
+  const c = rclkNow(); ringThread();
+  if (!RW.live) RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false, back: true, sv: 0});
+  RW.w.postMessage({t: "shuf", on: on, first: on && !shufSeen}); shufSeen = true;
+  if (say) toast(on ? "The shapes are shuffled" : "The shapes go in order again");
+}
+$("#shapeBtn").onclick = () => shapesShuffle(RCLK.st < SHUF, true);
 function ringStop() {
   pollStop(); RCLK.halted = true;
   if (RW.w) { RW.live = null; RW.w.postMessage({t: "halt"}); }
@@ -5116,12 +5310,18 @@ function sizeRing() {
 }
 function drawRing() { if (!RW.w) return; if (!ringPx) sizeRing(); RW.w.postMessage({t: "draw"}); }
 ringThread();                    /* before anything is drawn on the ring here (a canvas drawn on can't be handed over) */
+if (N && N.ringNow) try {
+  const j = JSON.parse(N.ringNow() || "{}"), want = load("mm_shapeshuf") === true;
+  if (j.st >= 0) { rclkSet(j, false); RCLK.v = j.v; if (want && j.st < SHUF) shapesShuffle(true, false); else shufSeen = true; }
+} catch (e) {}
 if (window.ResizeObserver) new ResizeObserver(() => { ringPx = 0; sizeRing(); drawRing(); }).observe($("#disc"));
 document.addEventListener("visibilitychange", () => { if (document.hidden) ringStop(); else ringWake(); });
 
 /* the ring needs Android's "record audio" permission: asked once, with the reason */
 function nowShown() {
   /* the lyrics too wait until the player is up (an old song's words are cleared at once) */
+  try { gxSync(true); } catch (e) {}
+
   const stale = cur && (!LYR.data || LYR.data.key !== keyOf(cur));
   if (stale && LYR.open) $("#lyr").innerHTML = "";
   clearTimeout(nowShown.t);

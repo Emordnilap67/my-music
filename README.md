@@ -28,16 +28,16 @@ known as MY MUSIC.*
   YouTube check on and new songs added there arrive by themselves.
 - **Your devices, linked.** Pair your phone and your tablet once and they
   keep each other the same by themselves - new songs, hearts, play counts,
-  deletes and renames - over your own Wi-Fi, even from away from home. Like
+  deletes and renames, even the day a song was added - over your own Wi-Fi, even from away from home. Like
   Spotify Connect, start a song on one and the other follows it, as its
   remote.
 - **Lyrics that keep time.** Timed lyrics light up word by word, there's a
   full-screen **karaoke** mode, and badly timed lyrics are caught and
   replaced automatically.
 - **A player worth looking at.** The record sits inside a ring of light that
-  changes shape - forty-five of them, from a triangle, hexagon and octagon to a
-  pentagram, a pinwheel, a gear, a pixel heart, a cross, a plus, a four-leaf
-  clover and the card suits - and dances to the music
+  changes shape - seventy of them, from a triangle, hexagon and octagon to a
+  pentagram, a pinwheel, gears, a mandala, a lotus, a cut gem, a pixel heart,
+  a four-leaf clover and the card suits - and dances to the music
   (bass, voice and treble each move their own part, and both rings bounce
   lightly on the beat), in colours taken from each song's own picture,
   in front of a slowly turning Milky Way.
@@ -204,10 +204,12 @@ top right) plays the music on another device.
   bars follows the music (bass at the bottom, voice at the sides, treble at
   the top), the voice ripples the inner wave and the high notes make a cloud
   of stars drift and twinkle. The ring starts on a circle and melts from shape
-  to shape - forty-five of them, every one once a round in a new order, never
-  two of the same family (smooth, star, angular, irregular) back to back, the
-  curvy ones spread out and never two in a row, related shapes kept apart, and
-  the newest ones up front in the first round - and swells out to the bars as a circle. On every beat both rings grow a touch and settle back - not
+  to shape - seventy of them, simple ones first and the fancier ones after,
+  then every one once a round in a new order, never two of the same family
+  (smooth, star, angular, irregular) back to back and related shapes kept
+  apart. **Shuffle shapes** on the home screen mixes them from the start; tap
+  it again and they go back to their own order. The ring keeps moving while
+  you can't see it, so it never jumps back when you do. It turns slowly and swells out to the bars as a circle. On every beat both rings grow a touch and settle back - not
   dancing, just keeping the song's tempo. The Milky Way turns slowly behind it, drawn
   the way it is mapped - a bright golden core and a long bar, ragged arms leaving the
   bar's ends and winding out close together, soft dust lanes, blue arms with small pink
@@ -215,7 +217,7 @@ top right) plays the music on another device.
   never outshines the ring, its light bent round the visualizer as if by a gravitational lens,
   round a narrow dark event horizon where streaks of light in the song's colours orbit slowly
   the other way. Every few minutes a supernova flares up - real kinds, each with its own colours,
-  leaving a soft glowing remnant for a minute or two - wherever the screen shows it, or far away
+  leaving a soft glowing remnant for a minute or two, at the same moment on all your devices - wherever the screen shows it, or far away
   in Andromeda or the Magellanic Clouds. **Hold the
   middle of the player** (or tap the record twice) for **galaxy only**: the
   record and the ring go, and only the galaxy stays. Every

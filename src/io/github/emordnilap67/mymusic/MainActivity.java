@@ -1865,7 +1865,18 @@ public class MainActivity extends Activity implements PlayerService.Listener {
          *  (looked up in onResume and when Android answers the request) */
         @JavascriptInterface
         public void ringClock(String json) {
-            if (json != null && json.length() < 300) { Connect.myRing = json; Connect.myRingAt = System.currentTimeMillis(); }
+            if (json != null && json.length() < 300 && Connect.remote == null) RingClock.page(json);
+        }
+
+        @JavascriptInterface
+        public String ringNow() {
+            return RingClock.json();
+        }
+
+        @JavascriptInterface
+        public void ringSet(String json) {
+            if (json == null || json.length() > 300) return;
+            if (Connect.remote != null) Connect.cmd("ring", "clock", json); else RingClock.set(json);
         }
 
         @JavascriptInterface

@@ -1,3 +1,18 @@
+**New in 24.0:**
+
+Alright, so this one's the big shapes update, and all.
+
+- **70 shapes in the ring** - it was 45. There's a lotus, a cut gem, a mandala, a bunch of gears, a triquetra, an hourglass that's just two triangles tip to tip, and whatnot. The busy ones got toned down so it stays nice to look at
+- **A better order** - it starts at the circle and goes from the simple shapes to the fancier ones, then it mixes them up so you're not seeing the same round again
+- **Shuffle shapes button** - it's on the home screen, the yellow one. Tap it and the shapes shuffle, tap it again and they go back to their regular order
+- **The ring doesn't stop when you hide it** - go to galaxy only, or close the player, and it keeps on going in the background. When you bring it back, it's right where it should be
+- **Every shape stays a second longer** - 17 seconds each, 22 for the circle
+- **Supernovas at the same time on both** - if you've got two devices, the same supernova goes off at the same moment, same spot, on both of them
+- **Recently added is the same on both too** - it goes by the day you first had the song, not the day it got copied over
+- **No more getting stuck following** - if the other device has no song open, this one lets go of it by itself
+
+If you use two devices, put this one on both.
+
 **New in 23.0:**
 
 Alright, so this one's a bunch of little fixes that make it way nicer to use, especially with two devices.

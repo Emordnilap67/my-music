@@ -408,7 +408,7 @@ final class Importer {
                 return new String[]{"Could not move " + s.title, null};
             }
             scan(c, paths);
-            Plays.move(c, oldKey, newKey);
+            Plays.move(c, oldKey, newKey); Added.move(c, oldKey, newKey);
             if (Favs.has(c, oldKey)) {
                 Favs.set(c, oldKey, false);
                 Favs.set(c, newKey, true);
@@ -443,7 +443,7 @@ final class Importer {
         }
         paths.add(now);
         scan(c, paths);
-        Plays.move(c, oldKey, newKey);
+        Plays.move(c, oldKey, newKey); Added.move(c, oldKey, newKey);
         if (Favs.has(c, oldKey)) {
             Favs.set(c, oldKey, false);
             Favs.set(c, newKey, true);

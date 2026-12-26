@@ -90,6 +90,11 @@ final class SameOnBoth {
             } catch (Exception ignored) {
             }
         }
+        byte[] ad = get(p, "/smalladded");
+        if (ad != null && Added.took(c, p.id, ad)) {
+            Library.load(c);
+            MainActivity.page("window.onLibrary&&onLibrary(" + Library.q("Recently added - the same as the " + p.name.toLowerCase(Locale.ROOT)) + ")");
+        }
         Map<String, String[]> here = new HashMap<>();
         for (Map.Entry<String, String[]> e : files(c, tree, false).entrySet()) here.put(e.getKey().toLowerCase(Locale.ROOT), e.getValue());
         ContentResolver r = c.getContentResolver();
@@ -120,6 +125,8 @@ final class SameOnBoth {
         if (path.startsWith("/smallplays")) {
             File f = new File(c.getFilesDir(), "plays.json");
             b = f.isFile() ? read(new FileInputStream(f)) : "{}".getBytes("UTF-8");
+        } else if (path.startsWith("/smalladded")) {
+            b = Added.json(c).getBytes("UTF-8");
         } else if (tree != null && path.startsWith("/smallfile?p=")) {
             Map<String, String[]> m = own;
             if (m == null || System.currentTimeMillis() - ownAt > 60000L) m = files(c, tree, true);

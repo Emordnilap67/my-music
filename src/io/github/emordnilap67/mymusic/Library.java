@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 final class Library {
     static final class Song {
         String key, pl, file, path, title, artist, album;
-        long id, durMs, size, added;
+        long id, durMs, size, added, first;
     }
 
     static final class Pl {
@@ -174,6 +174,7 @@ final class Library {
             }
             playlists.add(p);
         }
+        Added.mark(c, byKey.values());
         made = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date());
         json = toJson();
     }
@@ -295,7 +296,7 @@ final class Library {
                         .append(",\"artist\":").append(q(s.artist))
                         .append(",\"album\":").append(q(s.album))
                         .append(",\"duration\":").append(Math.round(s.durMs / 1000.0))
-                        .append(",\"mtime\":").append(s.added)
+                        .append(",\"mtime\":").append(s.first > 0 ? s.first : s.added)
                         .append(",\"size\":").append(s.size)
                         .append('}');
             }
