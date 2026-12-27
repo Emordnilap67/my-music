@@ -289,8 +289,6 @@ body.playing:not(.nowup) .song.on .eq i{animation-play-state:running}
 #eqBtn{--g1:#FF4F4F;--g2:#FF9B3D}
 /* The row fades out a little inside the frame, so a sliding button melts away before it reaches the
    frame's edge */
-#shapeBtn{--g1:#FFF36B;--g2:#FFC61A}
-.homefoot .hbtns>#shapeBtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff,0 3px 10px -5px var(--g1)}
 
 #home .hbtns{padding:4px 14px 9px;margin-bottom:-5px;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
@@ -868,7 +866,6 @@ button,a,input,.song,.pl{touch-action:manipulation}
       <button id="kBtn" class="ghost">Backup</button>
       <button id="sndBtn" class="ghost">Sound</button>
       <button id="eqBtn" class="ghost">Equalizer</button>
-      <button id="shapeBtn" class="ghost" aria-pressed="false">Shuffle shapes</button>
     </div>
     <span id="made"></span>
   </div>
@@ -1349,13 +1346,14 @@ const RING_CONFIG = {
 
   order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 70, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106],
 
-  holdMs: {0: 22000, 3: 17000, 4: 17000,
-           5: 17000, 6: 17000, 62: 17000, 41: 17000, 40: 17000, 44: 17000, 2: 17000, 33: 17000, 45: 17000, 46: 17000, 47: 17000, 42: 17000, 43: 17000, 48: 17000, 49: 17000, 50: 17000, 51: 17000, 52: 17000, 53: 17000, 54: 17000, 55: 17000, 56: 17000, 57: 17000, 58: 17000, 59: 17000, 60: 17000, 61: 17000, 7: 17000, 8: 17000, 63: 17000, 64: 17000, 65: 17000, 66: 17000, 67: 17000, 68: 17000, 69: 17000, 70: 17000, 71: 17000, 72: 17000, 73: 17000, 74: 17000, 75: 17000, 76: 17000, 77: 17000, 78: 17000, 80: 17000, 81: 17000, 82: 17000, 83: 17000, 84: 17000, 85: 17000, 86: 17000, 87: 17000, 88: 17000, 89: 17000, 90: 17000, 91: 17000, 92: 17000, 93: 17000, 94: 17000, 95: 17000, 96: 17000, 97: 17000, 98: 17000, 99: 17000, 100: 17000, 79: 17000, 101: 17000, 102: 17000, 103: 17000, 104: 17000, 105: 17000, 106: 17000},
-
-  fadeMs: 6250,
+  /* the golden ratio in the timing: a shape holds for 14.369 s and melts into the next for 8.881 s
+     (1.618 to 1). The circle holds 22 s, and its swell comes back in just as it starts to change */
+  holdMs: {0: 22000, 3: 14369, 4: 14369,
+           5: 14369, 6: 14369, 62: 14369, 41: 14369, 40: 14369, 44: 14369, 2: 14369, 33: 14369, 45: 14369, 46: 14369, 47: 14369, 42: 14369, 43: 14369, 48: 14369, 49: 14369, 50: 14369, 51: 14369, 52: 14369, 53: 14369, 54: 14369, 55: 14369, 56: 14369, 57: 14369, 58: 14369, 59: 14369, 60: 14369, 61: 14369, 7: 14369, 8: 14369, 63: 14369, 64: 14369, 65: 14369, 66: 14369, 67: 14369, 68: 14369, 69: 14369, 70: 14369, 71: 14369, 72: 14369, 73: 14369, 74: 14369, 75: 14369, 76: 14369, 77: 14369, 78: 14369, 80: 14369, 81: 14369, 82: 14369, 83: 14369, 84: 14369, 85: 14369, 86: 14369, 87: 14369, 88: 14369, 89: 14369, 90: 14369, 91: 14369, 92: 14369, 93: 14369, 94: 14369, 95: 14369, 96: 14369, 97: 14369, 98: 14369, 99: 14369, 100: 14369, 79: 14369, 101: 14369, 102: 14369, 103: 14369, 104: 14369, 105: 14369, 106: 14369},
+  fadeMs: 8881,
   circleSwell: .38,
   circleSwellMs: 7500,
-  circleStayMs: 13250,
+  circleStayMs: 15881,
   innerTurnMs: 0,
   outerTurnMs: 52000,
   innerJiggle: 1.15,
@@ -1622,7 +1620,7 @@ for (const n of [0, ...SHAPES]) {
 
 const SHAPEJIG = {0: .8, 3: 1.3, 4: 1.2, 5: 1.1, 6: 1, 7: .95, 8: .9, 62: 1.3, 41: 1.25, 40: 1.25, 44: 1.3, 2: .85, 33: 1.15, 45: 1.25, 46: 1.2, 47: 1.3, 42: 1.2, 43: 1.25, 48: 1.3, 49: 1.2, 50: 1.3, 51: 1.3, 52: 1.2, 53: 1.2, 54: 1.3, 55: 1.2, 56: 1.2, 57: 1.15, 58: 1.25, 59: 1.25, 60: 1.25, 61: 1.2, 63: 1.3, 64: 1.2, 65: 1.1, 66: 1.15, 67: 1.25, 68: 1.25, 69: 1.2, 70: 1.15, 71: 1.15, 72: 1.2, 73: 1.25, 74: 1.1, 75: 1.2, 76: 1.1, 77: 1.25, 78: 1.2, 79: 1.25}; ROOM[79] = 1;
 for (let n = 80; n <= 106; n++) { ROOM[n] = 1; SHAPEJIG[n] = 1.2; }
-let shapeT = 0, clockAt = 0, SHN = 6, SHP = 1;          /* the shape it mostly is now (for the stroke weight) and how much polygon it is: 1 .. 0 round */
+let shapeT = 1e10, clockAt = 0, SHN = 6, SHP = 1;
 const ONES = new Float32Array(M1).fill(1);  /* the circle */
 const SHI = new Float32Array(M1), OJ = new Float32Array(M1), OMIN = new Float32Array(M1);   /* the shape as the inner ring takes it; the outer ring's share of the voice; its innermost line */
 /* the shape it is changing from, to, how far (0 .. 1), the outer lines' squeeze, the circle's swell; SHT how sharp it
@@ -1650,7 +1648,7 @@ const KIN = [[4, 42, 43, 68, 73, 78], [40, 41, 77], [0, 2, 65, 74, 76], [66, 75]
 Object.assign(FAMILY, {80: "s", 81: "s", 82: "s", 83: "s", 84: "r", 85: "s", 86: "r", 87: "r", 88: "s", 89: "s", 90: "r", 91: "r", 92: "s", 94: "r", 96: "i", 98: "s", 99: "r", 100: "i", 101: "r", 102: "r", 103: "s", 104: "r"});
 Object.assign(CURVE, {81: 1, 83: 1, 86: 1, 94: 1, 96: 1, 100: 1, 103: 1});
 const LOOPS = (() => {
-  const fam = n => FAMILY[n] || "a", others = RING_CONFIG.order.filter(n => n), out = [], N = others.length + 1, RN = 24;
+  const fam = n => FAMILY[n] || "a", others = RING_CONFIG.order.filter(n => n), out = [], N = others.length + 1, RN = 201;
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const kin = {}; KIN.forEach((g, i) => g.forEach(n => (kin[n] = kin[n] || []).push(i)));
   const related = (a, b) => a >= 0 && b >= 0 && (kin[a] || []).some(g => (kin[b] || []).indexOf(g) >= 0);
@@ -1658,9 +1656,9 @@ const LOOPS = (() => {
   /* a shape never comes back before 15 changes (14 others between), over the end of a round too -
      next2 = the round the shuffled ones go on with after the last */
   const APART = 15;
-  /* each shuffled round starts from its own nine digits of pi, and every new try steps on by the
-     golden ratio (0x9E3779B9 = 2^32 / 1.618...) */
-  const PI = "314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593", GOLD = 0x9E3779B9;
+  /* 200 shuffled rounds: each of pi's first 200 digits starts one (that digit and the eight after it),
+     and every new try steps on by the golden ratio (0x9E3779B9 = 2^32 / 1.618...) */
+  const π = "314159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593", GOLD = 0x9E3779B9;
   const build = (r, R, prev, next, gap, next2) => {
     const seq = new Array(N).fill(-1), curve = new Array(N).fill(0);
     const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
@@ -1677,7 +1675,7 @@ const LOOPS = (() => {
       if (s <= anchor + 1 || s >= N - 1 || curve[s] || curve[s - 1] || curve[s + 1] || seq[s] >= 0) return null;
       curve[s] = 1;
     }
-    const at = i => i < 0 ? (prev ? prev[N + i] : -1) : i >= N ? (next ? next[i - N] : -1) : seq[i];
+    const at = i => i < 0 ? (prev ? prev[N + i] : -1) : i >= N ? (next ? next[i - N] : i === N ? 0 : -1) : seq[i];
     const famN = {}; left.forEach(n => famN[fam(n)] = (famN[fam(n)] || 0) + 1);
     for (let s = 1; s < N; s++) {
       if (seq[s] >= 0) continue;
@@ -1699,7 +1697,7 @@ const LOOPS = (() => {
   for (let r = 0; r < RN; r++) {
     let L = null;
     if (r === 0 && ROUND0.length === N && others.every(function (n) { return ROUND0.indexOf(n) > 0; })) L = ROUND0.slice();
-    for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd((+PI.substr((r - 1) * 9, 9) + tr * GOLD) | 0), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap, r === RN - 1 ? out[1] : null);
+    for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd((+π.substr(r - 1, 9) + tr * GOLD) | 0), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap, r === RN - 1 ? out[1] : null);
     out.push(L || [0].concat(others));
   }
   return out;
@@ -1751,26 +1749,23 @@ function ringTo(st, seen) {
   shapeT = st; shapeAt(shapeT);
 }
 
-function shufTo(on, first) {
-  const C1 = LOOPS[0].length, T = shapeT >= SHUF ? SEQT[C1] + (shapeT - SHUF) % (CYC - SEQT[C1]) : shapeT % CYC;
-  let j = 0; while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
-  const u = T - SEQT[j], R = LOOPS[0].length;
-  /* how many changes until a shape you just saw would be back, for each round - the first tap too (it goes
-     to the circle, so the shape you were on counts as well): any round where that takes 8 changes or more,
-     never the one used last time */
-  const was = []; for (let i = first ? 0 : 1; i < 15; i++) was.push(SEQ[(j - i + SEQ.length) % SEQ.length]);
+/* a new set of shapes each time the app is opened: the next digit of pi after the one last played, from
+   its circle. A digit is passed over only when a shape just seen would be back within 8 changes */
+function newSet(from) {
+  const R = LOOPS[0].length, C1 = SEQT[R], RR = LOOPS.length - 1;
+  if (!(from >= SHUF)) return SHUF;
+  const time = t => C1 + (t - SHUF) % (CYC - C1), roundAt = t => { let r = 0; while (r < RR && SEQT[(r + 1) * R] <= t) r++; return r; };
+  let j = 0; const T = time(from); while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
+  const was = []; for (let i = 0; i < 15; i++) was.push(SEQ[j - i >= R ? j - i : j - i + SEQ.length - R]);
   const back = r => {
-    const L = LOOPS[r], k = first ? 0 : Math.max(0, L.indexOf(SEQ[j]));
-    for (let g = 2; g < 15; g++) for (let i = 1; i < g; i++) if ((k + g - i < R ? L[k + g - i] : LOOPS[(r + 1) % LOOPS.length][k + g - i - R]) === was[i - 1]) return g;
+    for (let g = 2; g < 15; g++) for (let i = 1; i < g; i++) if (LOOPS[r][g - i] === was[i - 1]) return g;
     return 15;
   };
-  const all = LOOPS.slice(1, -1).map((L, i) => i + 1).filter(r => back(r) >= 8 && r !== shufTo.last);
-  const r = all[Math.floor(Math.random() * all.length)] || 1; if (on) shufTo.last = r;
-  if (on) return SHUF + SEQT[r * R + (first ? 0 : Math.max(0, LOOPS[r].indexOf(SEQ[j])))] - SEQT[C1] + (first ? 0 : u);
-  const o = back(0) > 5 ? 0 : r;                           /* off: the regular order, unless it would go straight back */
-  return SEQT[o * R + Math.max(0, LOOPS[o].indexOf(SEQ[j]))] + u;
+  const last = roundAt(time(from + 6e4));
+  let r = 0; for (let d = 0; d < RR && !r; d++) { const q = (last + d) % RR + 1; if (back(q) >= 8) r = q; }
+  return SHUF + SEQT[(r || last % RR + 1) * R] - C1;
 }
-shapeAt(0);
+shapeAt(SHUF);
 const ECH = [], ECHO_MS = 800;
 const BV = new Float32Array(NB), BG = new Float32Array(NB).fill(.15), BPREV = new Float32Array(140);
 
@@ -1874,8 +1869,8 @@ function handle(m) {
     const sp = m.sp + (m.live ? spinV * age / 1000 : 0), d = ((sp - spin) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
     if (Math.abs(d) > .05) spin = (spin + d + 2 * Math.PI) % (2 * Math.PI);
   }
-  else if (m.t === "shuf") {
-    const st = shufTo(m.on, m.first); ringTo(st, running); if (!running) draw(); else kick();
+  else if (m.t === "newset") {
+    ringTo(newSet(m.from), running); if (!running) draw(); else kick();
     self.postMessage({t: "clock", st: shapeT, sp: spin, sv: spinV, at: Date.now(), set: true});
   }
   else if (m.t === "col") {
@@ -2523,7 +2518,7 @@ const keyOf = s => s.p + "/" + s.file;
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} pushPrefs(); }
 function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 /* the page's own settings, kept in the new-phone backup */
-const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare", "mm_shapeshuf"];
+const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare", "mm_shapepi"];
 
 let PROF = null;
 function profStart() {}   /* the sampler is off - sampling every 10 ms only made heat;
@@ -3420,9 +3415,9 @@ function apply(st) {
     }
   }
 
-  if (st && !st.remote && st.ring && RW.w) {
+  if (st && !st.remote && st.ring && RW.w && !RCLK.wait) {
     const moved = RCLK.v !== st.ring.v && Date.now() > RCLK.held;
-    if (moved || !RW.live) rclkSet(st.ring, !!st.playing);
+    if (moved || (!RW.live && Date.now() > RCLK.held)) rclkSet(st.ring, !!st.playing);
     if (moved && RCLK.v >= 0) RW.w.postMessage({t: "sync", st: +st.ring.st, sp: +st.ring.sp, at: +st.ring.at, live: !!st.playing});
     if (moved || RCLK.v < 0) RCLK.v = st.ring.v;
   }
@@ -5187,7 +5182,8 @@ function glowFor(pal) {
 let glowAt = 0;
 function ringMsg(m) {
   if (m && m.t === "clock") {
-    if (m.set) { rclkSet(m, RCLK.run); RCLK.held = Date.now() + 3000; if (N && N.ringSet) try { N.ringSet(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} return; }
+    if (m.set && CX.remote) { RCLK.wait = false; return; }
+    if (m.set) { RCLK.wait = false; RCLK.piKept = 0; rclkSet(m, RCLK.run); RCLK.held = Date.now() + 3000; if (N && N.ringSet) try { N.ringSet(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} return; }
     rclkSet(m, true);
     if (N && N.ringClock && !(typeof CX !== "undefined" && CX.remote)) { try { N.ringClock(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} }
     return;
@@ -5266,7 +5262,7 @@ function ringLocal(src, fresh) {
     RW.w = {postMessage: m => handle(m)}; RW.local = true;
     handle({t: "init", canvas: c});
   } catch (e) { RW.w = {postMessage: () => {}}; }
-  if (fresh) { ringPx = 0; RW.live = null; sizeRing(); RW.w.postMessage({t: "col", pair: COL, stops: STOPS}); setTimeout(ringWake, 0); }
+  if (fresh) { ringPx = 0; RW.live = null; sizeRing(); RW.w.postMessage({t: "col", pair: COL, stops: STOPS}); if (RCLK.wait) RW.w.postMessage({t: "newset", from: RCLK.pi}); setTimeout(ringWake, 0); }
 }
 function pollStart() {
   if (RW.poll) return;
@@ -5285,8 +5281,10 @@ function ringStart() {
 
   if (RCLK.halted && RW.w && ringVisible()) {
     RCLK.halted = false;
+    if (!RCLK.wait) {
     if (N && N.ringNow && !(typeof CX !== "undefined" && CX.remote)) try { const j = JSON.parse(N.ringNow()); rclkSet(j, RCLK.run); } catch (e) {}
     const c = rclkNow(); RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false, back: true, sv: RCLK.run ? RING_TURN : 0});
+    }
   }
   const live = vizOK && !!ST.playing && !RING.off && ringVisible() && !calm.matches;
   if (live !== RW.live) { RW.live = live; RW.w.postMessage({t: "live", on: live}); }
@@ -5294,23 +5292,16 @@ function ringStart() {
 }
 
 const SHUF = 1e10, RING_TURN = 2 * Math.PI / 52;
-const RCLK = {st: 0, sp: 0, at: Date.now(), run: false, halted: true, v: -1, held: 0};
-function rclkSet(c, run) { RCLK.st = +c.st || 0; RCLK.sp = +c.sp || 0; RCLK.at = +c.at || Date.now(); RCLK.run = !!run; shapesLook(); }
+/* pi = how far into pi the shapes have come, kept every minute so the next opening goes on from there;
+   wait = a new set is asked for and not here yet - until then no old clock goes to the ring */
+const RCLK = {st: SHUF, sp: 0, at: Date.now(), run: false, halted: true, v: -1, held: 0, wait: false, pi: +load("mm_shapepi") || 0, piKept: 0};
+function rclkSet(c, run) {
+  RCLK.st = +c.st || 0; RCLK.sp = +c.sp || 0; RCLK.at = +c.at || Date.now(); RCLK.run = !!run;
+  if (RCLK.st >= SHUF) { RCLK.pi = RCLK.st; if (Math.abs(RCLK.pi - RCLK.piKept) >= 6e4) store("mm_shapepi", RCLK.piKept = RCLK.pi); }
+}
 function rclkNow() { const dt = RCLK.run ? Math.max(0, Date.now() - RCLK.at) : 0; return {st: RCLK.st + dt, sp: (RCLK.sp + RING_TURN * dt / 1000) % (2 * Math.PI), at: Date.now()}; }
 function rclkPlaying(p) { if (!!p === RCLK.run) return; const c = rclkNow(); RCLK.st = c.st; RCLK.sp = c.sp; RCLK.at = c.at; RCLK.run = !!p; }
 
-let shufSeen = false;
-function shapesLook() {
-  const on = RCLK.st >= SHUF, b = $("#shapeBtn"); if (!b || b.getAttribute("aria-pressed") === String(on)) return;
-  b.setAttribute("aria-pressed", on); b.textContent = on ? "Shapes shuffled" : "Shuffle shapes"; store("mm_shapeshuf", on);
-}
-function shapesShuffle(on, say) {
-  const c = rclkNow(); ringThread();
-  if (!RW.live) RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false, back: true, sv: 0});
-  RW.w.postMessage({t: "shuf", on: on, first: on && !shufSeen}); shufSeen = true;
-  if (say) toast(on ? "The shapes are shuffled" : "The shapes go in order again");
-}
-$("#shapeBtn").onclick = () => shapesShuffle(RCLK.st < SHUF, true);
 function ringStop() {
   pollStop(); RCLK.halted = true;
   if (RW.w) { RW.live = null; RW.w.postMessage({t: "halt"}); }
@@ -5328,10 +5319,9 @@ function sizeRing() {
 }
 function drawRing() { if (!RW.w) return; if (!ringPx) sizeRing(); RW.w.postMessage({t: "draw"}); }
 ringThread();                    /* before anything is drawn on the ring here (a canvas drawn on can't be handed over) */
-if (N && N.ringNow) try {
-  const j = JSON.parse(N.ringNow() || "{}"), want = load("mm_shapeshuf") === true;
-  if (j.st >= 0) { rclkSet(j, false); RCLK.v = j.v; if (want && j.st < SHUF) shapesShuffle(true, false); else shufSeen = true; }
-} catch (e) {}
+/* the app opened = a new set of shapes, going on from where the kept clock had come */
+if (N && N.ringNow) try { const j = JSON.parse(N.ringNow() || "{}"); if (j.v > 0) rclkSet(j, false); if (j.v >= 0) RCLK.v = j.v; } catch (e) {}
+RCLK.wait = true; RW.w.postMessage({t: "newset", from: RCLK.pi});
 if (window.ResizeObserver) new ResizeObserver(() => { ringPx = 0; sizeRing(); drawRing(); }).observe($("#disc"));
 document.addEventListener("visibilitychange", () => { if (document.hidden) ringStop(); else ringWake(); });
 

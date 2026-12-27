@@ -1876,7 +1876,7 @@ public class MainActivity extends Activity implements PlayerService.Listener {
         @JavascriptInterface
         public void ringSet(String json) {
             if (json == null || json.length() > 300) return;
-            if (Connect.remote != null) Connect.cmd("ring", "clock", json); else RingClock.set(json);
+            if (Connect.remote == null) RingClock.set(json);
         }
 
         @JavascriptInterface

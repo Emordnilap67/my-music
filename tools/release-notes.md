@@ -1,3 +1,14 @@
+**New in 24.2:**
+
+Alright, so this one's all math, and I love it.
+
+- **Shapes are always shuffled now** - so the Shuffle shapes button is gone. It still starts on the circle, and every time you close the app and open it back up, it's a new order, a new set
+- **200 digits of pi** - each time you open it, the shapes go by the next digit of pi. 200 digits, 200 different rounds, which is like 91 hours of shapes before it starts over again
+- **The golden ratio in the timing** - each shape stays for 14.4 seconds and then melts into the next one for 8.9, and that's 1.618 to 1. So the melting is slower and smoother than before
+- **A square doesn't come right back** - that's still in there, at least 14 other shapes go by before you see the same one again
+
+If you use two devices, put this one on both so they stay on the same shape.
+
 **New in 24.1:**
 
 Alright, so this one's all about the shape shuffle.

@@ -5,7 +5,7 @@ import org.json.JSONObject;
 final class RingClock {
     static final double TURN = 2 * Math.PI / 52000;
     static final double SHUF = 1e10;
-    private static double st, sp;
+    private static double st = SHUF, sp;
     private static long at = System.currentTimeMillis();
     private static boolean run;
     private static int v;

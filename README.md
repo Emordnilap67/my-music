@@ -204,12 +204,13 @@ top right) plays the music on another device.
   bars follows the music (bass at the bottom, voice at the sides, treble at
   the top), the voice ripples the inner wave and the high notes make a cloud
   of stars drift and twinkle. The ring starts on a circle and melts from shape
-  to shape - seventy of them, simple ones first and the fancier ones after,
-  then every one once a round in a new order, never two of the same family
+  to shape - seventy of them, every one once a round, never two of the same family
   (smooth, star, angular, irregular) back to back and related shapes kept
-  apart. **Shuffle shapes** on the home screen mixes them from the start; tap
-  it again and they go back to their own order, and every time you turn it on
-  it's a new mix. At least 14 other shapes go by before one comes back. The ring keeps moving while
+  apart. They're always shuffled, and every time you open the app it's a new
+  mix, made from the next digit of pi (200 digits, so 200 different rounds).
+  At least 14 other shapes go by before one comes back. Each shape stays 14.4
+  seconds and melts into the next for 8.9 - that's the golden ratio, 1.618 to
+  1. The ring keeps moving while
   you can't see it, so it never jumps back when you do. It turns slowly and swells out to the bars as a circle. On every beat both rings grow a touch and settle back - not
   dancing, just keeping the song's tempo. The Milky Way turns slowly behind it, drawn
   the way it is mapped - a bright golden core and a long bar, ragged arms leaving the
