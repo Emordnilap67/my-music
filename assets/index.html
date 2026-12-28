@@ -632,7 +632,7 @@ body.playing .now.show .gxh{animation-play-state:running}
 .gxs .gxc{opacity:0;transition:opacity 1.4s ease}
 .gxs .gxc.on{opacity:.9}
 .gxv{position:absolute;left:var(--gx,50%);top:var(--gy,40%);width:calc(var(--rr,80px) * 7.2);height:calc(var(--rr,80px) * 7.2);margin:calc(var(--rr,80px) * -3.6) 0 0 calc(var(--rr,80px) * -3.6);
-  border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,rgba(3,2,9,0) 0,rgba(3,2,9,0.000) 50.3%,rgba(3,2,9,0.050) 57.8%,rgba(3,2,9,0.085) 61.1%,rgba(3,2,9,0.129) 65.3%,rgba(3,2,9,0.168) 69.4%,rgba(3,2,9,0.199) 72.8%,rgba(3,2,9,0.211) 75.0%,rgba(3,2,9,0.272) 76.4%,rgba(3,2,9,0.391) 77.8%,rgba(3,2,9,0.508) 79.2%,rgba(3,2,9,0.591) 80.6%,rgba(3,2,9,0.623) 81.9%,rgba(3,2,9,0.626) 82.8%,rgba(3,2,9,0.607) 88.3%,rgba(3,2,9,0.597) 89.4%,rgba(3,2,9,0.540) 90.8%,rgba(3,2,9,0.422) 92.2%,rgba(3,2,9,0.270) 93.6%,rgba(3,2,9,0.126) 95.0%,rgba(3,2,9,0.032) 96.4%,rgba(3,2,9,0.001) 97.8%,rgba(3,2,9,0) 100%)}    #nowgx .gxs .gxc.on{opacity:.5}    
+  border-radius:50%;pointer-events:none;background:radial-gradient(circle closest-side,rgba(3,2,9,0) 0,rgba(3,2,9,0.000) 50.3%,rgba(3,2,9,0.050) 57.8%,rgba(3,2,9,0.085) 61.1%,rgba(3,2,9,0.129) 65.3%,rgba(3,2,9,0.168) 69.4%,rgba(3,2,9,0.199) 72.8%,rgba(3,2,9,0.211) 76.0%,rgba(3,2,9,0.272) 77.2%,rgba(3,2,9,0.391) 78.5%,rgba(3,2,9,0.508) 79.8%,rgba(3,2,9,0.591) 81.0%,rgba(3,2,9,0.623) 82.2%,rgba(3,2,9,0.626) 83.0%,rgba(3,2,9,0.607) 87.9%,rgba(3,2,9,0.597) 88.9%,rgba(3,2,9,0.540) 90.2%,rgba(3,2,9,0.422) 91.5%,rgba(3,2,9,0.270) 92.7%,rgba(3,2,9,0.126) 94.0%,rgba(3,2,9,0.032) 95.2%,rgba(3,2,9,0.001) 96.5%,rgba(3,2,9,0) 100%)}      #nowgx .gxs .gxc.on{opacity:.5}
 body.playing .now.show .gxs{animation-play-state:running}
 /* the Milky Way's star-forming knots breathe slowly */
 .gxs .gxp{opacity:.56}   /* the galaxy is a backdrop, never brighter than the visualizer */
@@ -1344,12 +1344,12 @@ let spin = 0, spinV = 0, spinIn = 0, spinInV = 0;              /* the outer ring
    when paused). Every setting is in RING_CONFIG */
 const RING_CONFIG = {
 
-  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 70, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106],
+  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107],
 
   /* the golden ratio in the timing: a shape holds for 14.369 s and melts into the next for 8.881 s
      (1.618 to 1). The circle holds 22 s, and its swell comes back in just as it starts to change */
   holdMs: {0: 22000, 3: 14369, 4: 14369,
-           5: 14369, 6: 14369, 62: 14369, 41: 14369, 40: 14369, 44: 14369, 2: 14369, 33: 14369, 45: 14369, 46: 14369, 47: 14369, 42: 14369, 43: 14369, 48: 14369, 49: 14369, 50: 14369, 51: 14369, 52: 14369, 53: 14369, 54: 14369, 55: 14369, 56: 14369, 57: 14369, 58: 14369, 59: 14369, 60: 14369, 61: 14369, 7: 14369, 8: 14369, 63: 14369, 64: 14369, 65: 14369, 66: 14369, 67: 14369, 68: 14369, 69: 14369, 70: 14369, 71: 14369, 72: 14369, 73: 14369, 74: 14369, 75: 14369, 76: 14369, 77: 14369, 78: 14369, 80: 14369, 81: 14369, 82: 14369, 83: 14369, 84: 14369, 85: 14369, 86: 14369, 87: 14369, 88: 14369, 89: 14369, 90: 14369, 91: 14369, 92: 14369, 93: 14369, 94: 14369, 95: 14369, 96: 14369, 97: 14369, 98: 14369, 99: 14369, 100: 14369, 79: 14369, 101: 14369, 102: 14369, 103: 14369, 104: 14369, 105: 14369, 106: 14369},
+           5: 14369, 6: 14369, 62: 14369, 41: 14369, 40: 14369, 44: 14369, 2: 14369, 33: 14369, 45: 14369, 46: 14369, 47: 14369, 42: 14369, 43: 14369, 48: 14369, 49: 14369, 50: 14369, 51: 14369, 52: 14369, 53: 14369, 54: 14369, 55: 14369, 56: 14369, 57: 14369, 58: 14369, 59: 14369, 60: 14369, 61: 14369, 7: 14369, 8: 14369, 63: 14369, 64: 14369, 65: 14369, 66: 14369, 67: 14369, 68: 14369, 69: 14369, 70: 14369, 71: 14369, 72: 14369, 73: 14369, 74: 14369, 75: 14369, 76: 14369, 77: 14369, 78: 14369, 80: 14369, 81: 14369, 82: 14369, 83: 14369, 84: 14369, 85: 14369, 86: 14369, 87: 14369, 88: 14369, 89: 14369, 90: 14369, 91: 14369, 92: 14369, 93: 14369, 94: 14369, 95: 14369, 96: 14369, 97: 14369, 98: 14369, 99: 14369, 100: 14369, 79: 14369, 101: 14369, 102: 14369, 103: 14369, 104: 14369, 105: 14369, 106: 14369, 107: 14369},
   fadeMs: 8881,
   circleSwell: .38,
   circleSwellMs: 7500,
@@ -1588,7 +1588,9 @@ const LAYF = {
 
   106: [1, -1].map(g => { const A = 55.7 * Math.PI / 180, B = 122.5 * Math.PI / 180; return OUT([[1.75 * Math.cos(A), -g * 1.75 * Math.sin(A)], [2.06 * Math.cos(B), -g * 2.06 * Math.sin(B)], [0, g * .25]]); })};
 for (const n in LAYF) SHFN[n] = t => Math.max(...LAYF[n].map(f => f(t)));
-for (let n = 80; n <= 106; n++) { PEAK[n] = 2.06; SQZ[n] = .8; SHARP[n] = 1; }
+/* the vesica piscis, the shape of an eye: two circles, each through the middle of the other */
+SHFN[107] = t => { const c = 2.06 / Math.sqrt(3), y = c * Math.sin(t), x = c * Math.cos(t); return Math.sqrt(4 * c * c - x * x) - Math.abs(y); };
+for (let n = 80; n <= 107; n++) { PEAK[n] = 2.06; SQZ[n] = .8; SHARP[n] = 1; }
 for (const n of SHAPES) {
   const k0 = n === 62 ? 3 : n, seg = 2 * Math.PI / k0, P = new Float32Array(M1), f = SOFT[n] || 1;
   const side = t => { const local = ((t % seg) + seg) % seg; return Math.cos(Math.PI / k0) / Math.cos(local - Math.PI / k0); };
@@ -1619,7 +1621,7 @@ for (const n of [0, ...SHAPES]) {
 }
 
 const SHAPEJIG = {0: .8, 3: 1.3, 4: 1.2, 5: 1.1, 6: 1, 7: .95, 8: .9, 62: 1.3, 41: 1.25, 40: 1.25, 44: 1.3, 2: .85, 33: 1.15, 45: 1.25, 46: 1.2, 47: 1.3, 42: 1.2, 43: 1.25, 48: 1.3, 49: 1.2, 50: 1.3, 51: 1.3, 52: 1.2, 53: 1.2, 54: 1.3, 55: 1.2, 56: 1.2, 57: 1.15, 58: 1.25, 59: 1.25, 60: 1.25, 61: 1.2, 63: 1.3, 64: 1.2, 65: 1.1, 66: 1.15, 67: 1.25, 68: 1.25, 69: 1.2, 70: 1.15, 71: 1.15, 72: 1.2, 73: 1.25, 74: 1.1, 75: 1.2, 76: 1.1, 77: 1.25, 78: 1.2, 79: 1.25}; ROOM[79] = 1;
-for (let n = 80; n <= 106; n++) { ROOM[n] = 1; SHAPEJIG[n] = 1.2; }
+for (let n = 80; n <= 107; n++) { ROOM[n] = 1; SHAPEJIG[n] = 1.2; }
 let shapeT = 1e10, clockAt = 0, SHN = 6, SHP = 1;
 const ONES = new Float32Array(M1).fill(1);  /* the circle */
 const SHI = new Float32Array(M1), OJ = new Float32Array(M1), OMIN = new Float32Array(M1);   /* the shape as the inner ring takes it; the outer ring's share of the voice; its innermost line */
@@ -1633,20 +1635,21 @@ const FAMILY = {2: "r", 33: "r", 4: "r", 5: "r", 6: "r", 7: "r", 8: "r", 64: "r"
   44: "s", 46: "s", 47: "s", 62: "s", 48: "s", 50: "s", 51: "s", 52: "s", 63: "s",
   54: "i", 55: "i", 57: "i", 61: "i", 67: "i", 68: "i", 69: "i", 70: "i", 71: "i", 72: "i"};   /* the rest: angular */
 /* ROUNDS, laid out to look good: every round opens on the circle and plays every shape once, then the next round, in a new order.
-   - the first round (what plays first every time the app opens) is laid out by hand (ROUND0): the circle, the simple shapes, then the
+   - the order the others are made after is laid out by hand (ROUND0): the circle, the simple shapes, then the
      stars and the irregular ones, the novelty shapes (cross, wide diamond, heart, spade, clover, plus, club) spread through the second half;
    - every later round is shuffled: the CURVES spread out evenly, never two in a row, and a round never ends on one;
    - RELATIVES (a shape and the ones made from it) at least 4 apart, across the end of a round too; never two of a FAMILY back to back.
    Seeded by the round's number, so two devices play the same order. */
-const NEWEST = [];
-const ROUND0 = [0, 2, 3, 4, 42, 43, 40, 77, 41, 95, 53, 5, 6, 7, 8, 84, 87, 33, 54, 55, 56, 69, 57, 70, 58, 59, 67, 61, 60, 79, 93, 106, 97, 78, 105, 73, 80, 68, 44, 81, 48, 82, 45, 62, 91, 51, 50, 46, 85, 47, 98, 89, 65, 96, 74, 75, 76, 66, 63, 52, 100, 83, 86, 94, 64, 101, 102, 104, 103, 99];
+/* the shape added last: right after the circle, once on each device - then only in its turn, like the rest */
+const NEWEST = [107];
+const ROUND0 = [0, 2, 3, 4, 42, 43, 40, 77, 41, 95, 53, 5, 6, 7, 8, 84, 87, 33, 54, 55, 56, 107, 69, 57, 58, 59, 67, 61, 60, 79, 93, 106, 97, 78, 105, 73, 80, 68, 44, 81, 48, 82, 45, 62, 91, 51, 50, 46, 85, 47, 98, 89, 65, 96, 74, 75, 76, 66, 63, 52, 100, 83, 86, 94, 64, 101, 102, 104, 103, 99];
 const CURVE = {0: 1, 2: 1, 33: 1, 52: 1, 63: 1, 65: 1, 74: 1, 75: 1, 76: 1};
 const KIN = [[4, 42, 43, 68, 73, 78], [40, 41, 77], [0, 2, 65, 74, 76], [66, 75], [3, 45, 51, 54, 62], [5, 69], [6, 57], [7, 70],
   [58, 59, 67, 68], [44, 46, 47, 48, 50],
   [78, 73, 80], [44, 81, 82, 98], [46, 85, 99], [47, 89, 98], [6, 91], [60, 79, 93, 106], [0, 86, 94], [40, 95, 97], [2, 96], [52, 83, 100],
-  [64, 101, 102, 103, 104], [63, 103], [78, 105, 42], [45, 106]];
-Object.assign(FAMILY, {80: "s", 81: "s", 82: "s", 83: "s", 84: "r", 85: "s", 86: "r", 87: "r", 88: "s", 89: "s", 90: "r", 91: "r", 92: "s", 94: "r", 96: "i", 98: "s", 99: "r", 100: "i", 101: "r", 102: "r", 103: "s", 104: "r"});
-Object.assign(CURVE, {81: 1, 83: 1, 86: 1, 94: 1, 96: 1, 100: 1, 103: 1});
+  [64, 101, 102, 103, 104], [63, 103], [78, 105, 42], [45, 106], [2, 107], [33, 107], [52, 96, 107]];
+Object.assign(FAMILY, {80: "s", 81: "s", 82: "s", 83: "s", 84: "r", 85: "s", 86: "r", 87: "r", 88: "s", 89: "s", 90: "r", 91: "r", 92: "s", 94: "r", 96: "i", 98: "s", 99: "r", 100: "i", 101: "r", 102: "r", 103: "s", 104: "r", 107: "r"});
+Object.assign(CURVE, {81: 1, 83: 1, 86: 1, 94: 1, 96: 1, 100: 1, 103: 1, 107: 1});
 const LOOPS = (() => {
   const fam = n => FAMILY[n] || "a", others = RING_CONFIG.order.filter(n => n), out = [], N = others.length + 1, RN = 201;
   const rnd = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -1664,11 +1667,7 @@ const LOOPS = (() => {
     const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
     seq[0] = 0; curve[0] = 1;
     let anchor = 0;                                                   /* the last curve placed by hand */
-    if (r === 0 && fresh.length) {                                    /* the newest: straight, curve, straight, ... every other slot */
-      const S = shuf(fresh.filter(n => !CURVE[n])), C = shuf(fresh.filter(n => CURVE[n])), lst = [];
-      while (S.length || C.length) { if (S.length) lst.push(S.shift()); if (C.length) lst.push(C.shift()); }
-      lst.forEach((n, i) => { seq[2 + 2 * i] = n; curve[2 + 2 * i] = CURVE[n] ? 1 : 0; if (CURVE[n]) anchor = 2 + 2 * i; });
-    }
+    if (r === 0) fresh.forEach((n, i) => { seq[1 + i] = n; curve[1 + i] = CURVE[n] ? 1 : 0; if (CURVE[n]) anchor = 1 + i; });
     const left = new Set(others.filter(n => seq.indexOf(n) < 0)), k = [...left].filter(n => CURVE[n]).length;
     for (let i = 0; i < k; i++) {                                     /* the rest of the curves, evenly from there to the next circle */
       const s = anchor + Math.round((i + 1) * (N - anchor) / (k + 1)) + Math.floor(R() * 3) - 1;
@@ -1700,14 +1699,24 @@ const LOOPS = (() => {
     for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(r, rnd((+π.substr(r - 1, 9) + tr * GOLD) | 0), r ? out[r - 1] : null, r === RN - 1 ? out[0] : null, gap, r === RN - 1 ? out[1] : null);
     out.push(L || [0].concat(others));
   }
+  if (fresh.length) { let L = null; for (const gap of [4, 3, 1]) for (let tr = 0; !L && tr < 3000; tr++) L = build(0, rnd((+π.substr(0, 9) + tr * GOLD) | 0), null, out[1], gap); if (L) out[0] = L; }
   return out;
 })();
 /* the whole round: the loops one after another, then again. SEQT = when each shape starts */
 
 const SHUF = 1e10;
 const SEQ = [], SEQT = [];
-let CYC = 0, MELT = null;
+let CYC = 0, MELT = null, HALF = -1;
 for (const L of LOOPS) for (const n of L) { SEQT.push(CYC); SEQ.push(n); CYC += RING_CONFIG.holdMs[n] + RING_CONFIG.fadeMs; }
+/* the new shape has been shown once it was on the screen, playing, for half its time - until then the ring starts on it */
+const NEWS = NEWEST.filter(n => LOOPS[0].indexOf(n) > 0), NEWID = NEWS.join(), NEWGOT = new Set();
+let newDone = false;
+const newDue = seen => { if (seen === NEWID) newDone = true; return NEWS.length > 0 && !newDone && LOOPS[0][1] === NEWS[0]; };
+function newLook() {
+  if (newDone || NEWS.indexOf(HALF) < 0) return;
+  NEWGOT.add(HALF);
+  if (NEWGOT.size === NEWS.length) { newDone = true; self.postMessage({t: "newseen", n: NEWID}); }
+}
 function shapeAt(t) {
   const ease = q => .5 - .5 * Math.cos(Math.PI * q), F = RING_CONFIG.fadeMs, N = SEQ.length;
   /* which shape now is found by halving (SEQT = when each starts); never a shape twice in a row */
@@ -1720,6 +1729,7 @@ function shapeAt(t) {
   const q = u < h ? 0 : ease(Math.min(1, (u - h) / F));
   /* the circle: the swell starts WITH the change into the circle - out slowly, stays out a moment, back in, then a
      plain circle a little before it changes. e = how long since the change into the circle began */
+  HALF = u >= h / 2 ? a : -1;
   const SW = RING_CONFIG.circleSwellMs, st = RING_CONFIG.circleStayMs;
   const e = !b && a && u >= h ? u - h : !a && u < h ? u + F : -1;
   SHE = e < 0 ? 0 : e < SW ? ease(e / SW) : e < SW + st ? 1 : e < 2 * SW + st ? ease(1 - (e - SW - st) / SW) : 0;
@@ -1751,12 +1761,12 @@ function ringTo(st, seen) {
 
 /* a new set of shapes each time the app is opened: the next digit of pi after the one last played, from
    its circle. A digit is passed over only when a shape just seen would be back within 8 changes */
-function newSet(from) {
+function newSet(from, saw) {
   const R = LOOPS[0].length, C1 = SEQT[R], RR = LOOPS.length - 1;
   if (!(from >= SHUF)) return SHUF;
   const time = t => C1 + (t - SHUF) % (CYC - C1), roundAt = t => { let r = 0; while (r < RR && SEQT[(r + 1) * R] <= t) r++; return r; };
-  let j = 0; const T = time(from); while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
-  const was = []; for (let i = 0; i < 15; i++) was.push(SEQ[j - i >= R ? j - i : j - i + SEQ.length - R]);
+  let j = 0; const T = saw >= 0 && saw < SHUF ? saw % CYC : time(from), lo = T < C1 ? 0 : R; while (j + 1 < SEQ.length && SEQT[j + 1] <= T) j++;
+  const was = []; for (let i = 0; i < 15; i++) was.push(SEQ[j - i >= lo || !lo ? j - i : j - i + SEQ.length - R]);
   const back = r => {
     for (let g = 2; g < 15; g++) for (let i = 1; i < g; i++) if (LOOPS[r][g - i] === was[i - 1]) return g;
     return 15;
@@ -1863,14 +1873,16 @@ function handle(m) {
   else if (m.t === "live") { live = !!m.on; if (!live) { aim.fill(0); VA.fill(0); vAim = hAim = 0; rawAvg = midAvg = hiAvg = -1; } kick(); }
   else if (m.t === "v") { reading(m.v); kick(); }
   else if (m.t === "sync") {
-    const age = m.live ? Math.max(0, Math.min(10000, Date.now() - (m.at || Date.now()))) : 0, st = m.st + age;
+    const age = m.live ? Math.max(0, Math.min(10000, Date.now() - (m.at || Date.now()))) : 0, late = m.seen !== undefined && newDue(m.seen) && (m.st + age >= SHUF || (m.st + age) % CYC >= SEQT[1]),
+      st = late ? 0 : m.st + age;
     if (Math.abs(st - shapeT) > 400) ringTo(st, running && !m.back);
     if (m.back) spinV = m.sv || spinV;
     const sp = m.sp + (m.live ? spinV * age / 1000 : 0), d = ((sp - spin) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
     if (Math.abs(d) > .05) spin = (spin + d + 2 * Math.PI) % (2 * Math.PI);
+    if (late) self.postMessage({t: "clock", st: shapeT, sp: spin, sv: spinV, at: Date.now(), set: true});
   }
   else if (m.t === "newset") {
-    ringTo(newSet(m.from), running); if (!running) draw(); else kick();
+    ringTo(newDue(m.seen) ? 0 : newSet(m.from, m.saw), running); if (!running) draw(); else kick();
     self.postMessage({t: "clock", st: shapeT, sp: spin, sv: spinV, at: Date.now(), set: true});
   }
   else if (m.t === "col") {
@@ -2014,7 +2026,7 @@ function frame(t, id) {
   spin = (spin + spinV * dt / 1000) % (2 * Math.PI);
   spinInV += ((live && RING_CONFIG.innerTurnMs > 0 ? 2 * Math.PI * 1000 / RING_CONFIG.innerTurnMs : 0) - spinInV) * Math.min(1, dt / (live ? 1600 : 700));
   spinIn = (spinIn - spinInV * dt / 1000) % (2 * Math.PI);
-  if (live) { shapeT += dt; shapeAt(shapeT); }
+  if (live) { shapeT += dt; shapeAt(shapeT); newLook(); }
   if (live && performance.now() - clockAt > 2000) { clockAt = performance.now(); self.postMessage({t: "clock", st: shapeT, sp: spin, sv: spinV, at: Date.now()}); }
   /* the warp: each outer wave flows into the new shape (two soft steps, so it starts smoothly),
      the cloud a little slower; the shape eases back to plain when the beats stop */
@@ -2518,7 +2530,7 @@ const keyOf = s => s.p + "/" + s.file;
 function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} pushPrefs(); }
 function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 /* the page's own settings, kept in the new-phone backup */
-const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare", "mm_shapepi"];
+const PREFS = ["mm_sort", "mm_rev", "mm_lyr", "mm_ring_asked", "mm_lyroff", "mm_favonly", "mm_slow", "mm_slowcall", "mm_plwas", "mm_bare", "mm_shapepi", "mm_newseen"];
 
 let PROF = null;
 function profStart() {}   /* the sampler is off - sampling every 10 ms only made heat;
@@ -4496,10 +4508,12 @@ function drawMilkyWay(D) {
 /* the lens is worked out once, then painted into the disc - LENS keeps, off screen, the bent light and each layer's band as drawn,
    so galaxy only puts the plain galaxy back exactly */
 const LENS = {on: false, t: 0, raf: 0};
+/* how wide the lens ring is, drawn in from both sides (1 = the full band); the dark band has the same in its CSS (.gxv) */
+const RINGW = .9;
 function galaxyLens(D, dpr, C) {
   const box = $("#nowgx"); if (!box) return;
   const rr = parseFloat(getComputedStyle(box).getPropertyValue("--rr")) || D * .09;
-  const E = rr * 3.05, R1 = rr * 2.75, R2 = rr * 3.85, B = rr * 1.0, SI = rr * .09, SO = rr * .6;
+  const E = rr * 3.05, R1 = E - rr * .3 * RINGW, R2 = E + rr * .8 * RINGW, B = rr * 1.0, SI = rr * .09 * RINGW, SO = rr * .6 * RINGW;
   const half = Math.ceil(R2) + 2, S = half * 2, k = dpr, W = Math.round(S * k);   /* at the disc's own sharpness - it goes into the disc 1:1, never resized */
   const ss = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
   const bend = r => r <= R1 || r >= R2 ? 0 : r < E ? Math.exp(-((E - r) / SI) * ((E - r) / SI)) * ss((r - R1) / (E - R1)) : Math.exp(-((r - E) / SO) * ((r - E) / SO)) * Math.sqrt(ss((R2 - r) / (R2 - E)));      /* 1 on the ring, falling fast inside it and slowly outside - a thin bright ring, the arms bending round it */
@@ -4616,7 +4630,7 @@ function horizon() {
   }
   g.globalCompositeOperation = "destination-in";                           /* only across the black ring - no edge anywhere */
   const eg = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2);
-  for (let i = 0; i <= 84; i++) { const x = i / 84 * HZ.R; eg.addColorStop(i / 84, "rgba(0,0,0," + (hzSS((x - 2.68) / .3) * (1 - hzSS((x - 3.12) / .38))).toFixed(4) + ")"); }
+  for (let i = 0; i <= 84; i++) { const x = 3.05 + (i / 84 * HZ.R - 3.05) / RINGW; eg.addColorStop(i / 84, "rgba(0,0,0," + (hzSS((x - 2.68) / .3) * (1 - hzSS((x - 3.12) / .38))).toFixed(4) + ")"); }
   g.fillStyle = eg; g.fillRect(0, 0, W, W);
   g.globalCompositeOperation = "source-over";
 }
@@ -4647,7 +4661,7 @@ function horizonStreaks(pal) {
     g.strokeStyle = q; g.lineWidth = wd; g.beginPath(); g.arc(m, m, E, 0, 6.2832); g.stroke();
   };
   g.globalCompositeOperation = "lighter";
-  ring(rr * .5, .05); ring(rr * .26, .07);
+  ring(rr * .5 * RINGW, .05); ring(rr * .26 * RINGW, .07);
    ring(rr * .085, .11); ring(rr * .03, .26);
   /* one streak: head at a0 (the end it turns toward), fading out behind it */
   const arc = (rad, a0, len, wd, col, al) => {
@@ -4671,9 +4685,9 @@ function horizonStreaks(pal) {
   const GAL = [[255, 232, 200], [205, 220, 255], [255, 214, 172]];        /* the galaxy's own light, bent round */
 
   for (let i = 0; i < 220; i++) {
-    const q = r(), near = r() < .3, rad = near ? E + gauss() * rr * .12 : rr * (2.78 + .72 * r()), x = rad / rr;
+    const q = r(), near = r() < .3, x = near ? 3.05 + gauss() * .12 : 2.78 + .72 * r(), rad = E + (x - 3.05) * rr * RINGW;
     if (x < 2.78 || x > 3.5) continue;                                    /* the old lens band - never over the bars */
-    const on = Math.exp(-Math.pow((rad - E) / (rr * .26), 2)), env = hzSS((x - 2.78) / .16) * (1 - hzSS((x - 3.22) / .28));
+    const on = Math.exp(-Math.pow((x - 3.05) / .26, 2)), env = hzSS((x - 2.78) / .16) * (1 - hzSS((x - 3.22) / .28));
     const len = .04 + .34 * on * (.3 + .7 * r()) + .08 * r() * r(), a0 = r() * 6.2832, bright = r() < .14;
     let al = (bright ? .55 + .35 * r() : .1 + .26 * r()) * (.6 + .4 * on) * env, wd = rr * (bright ? .016 + .016 * r() : .008 + .012 * r() * r()) * (1 + .4 * on), col, star = false;
     if (al < .02) continue;
@@ -5188,6 +5202,7 @@ function ringMsg(m) {
     if (N && N.ringClock && !(typeof CX !== "undefined" && CX.remote)) { try { N.ringClock(JSON.stringify({st: m.st, sp: m.sp, at: m.at})); } catch (e) {} }
     return;
   }
+  if (m && m.t === "newseen") { store("mm_newseen", m.n); return; }
   if (!m || m.t !== "beat" || calm.matches) return;
   const el = $("#nowglow"), t = performance.now(); if (!el || !el.animate || t - glowAt < 200) return;
   glowAt = t;
@@ -5262,7 +5277,7 @@ function ringLocal(src, fresh) {
     RW.w = {postMessage: m => handle(m)}; RW.local = true;
     handle({t: "init", canvas: c});
   } catch (e) { RW.w = {postMessage: () => {}}; }
-  if (fresh) { ringPx = 0; RW.live = null; sizeRing(); RW.w.postMessage({t: "col", pair: COL, stops: STOPS}); if (RCLK.wait) RW.w.postMessage({t: "newset", from: RCLK.pi}); setTimeout(ringWake, 0); }
+  if (fresh) { ringPx = 0; RW.live = null; sizeRing(); RW.w.postMessage({t: "col", pair: COL, stops: STOPS}); if (RCLK.wait) newSetAsk(); else RCLK.halted = true; setTimeout(ringWake, 0); }
 }
 function pollStart() {
   if (RW.poll) return;
@@ -5283,7 +5298,7 @@ function ringStart() {
     RCLK.halted = false;
     if (!RCLK.wait) {
     if (N && N.ringNow && !(typeof CX !== "undefined" && CX.remote)) try { const j = JSON.parse(N.ringNow()); rclkSet(j, RCLK.run); } catch (e) {}
-    const c = rclkNow(); RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: false, back: true, sv: RCLK.run ? RING_TURN : 0});
+    const c = rclkNow(); RW.w.postMessage({t: "sync", st: c.st, sp: c.sp, at: c.at, live: RCLK.run, back: true, sv: RCLK.run ? RING_TURN : 0, seen: typeof CX !== "undefined" && CX.remote ? undefined : load("mm_newseen") || ""});
     }
   }
   const live = vizOK && !!ST.playing && !RING.off && ringVisible() && !calm.matches;
@@ -5299,6 +5314,7 @@ function rclkSet(c, run) {
   RCLK.st = +c.st || 0; RCLK.sp = +c.sp || 0; RCLK.at = +c.at || Date.now(); RCLK.run = !!run;
   if (RCLK.st >= SHUF) { RCLK.pi = RCLK.st; if (Math.abs(RCLK.pi - RCLK.piKept) >= 6e4) store("mm_shapepi", RCLK.piKept = RCLK.pi); }
 }
+function newSetAsk() { RW.w.postMessage({t: "newset", from: RCLK.pi, saw: RCLK.st < SHUF ? RCLK.st : -1, seen: load("mm_newseen") || ""}); }
 function rclkNow() { const dt = RCLK.run ? Math.max(0, Date.now() - RCLK.at) : 0; return {st: RCLK.st + dt, sp: (RCLK.sp + RING_TURN * dt / 1000) % (2 * Math.PI), at: Date.now()}; }
 function rclkPlaying(p) { if (!!p === RCLK.run) return; const c = rclkNow(); RCLK.st = c.st; RCLK.sp = c.sp; RCLK.at = c.at; RCLK.run = !!p; }
 
@@ -5321,7 +5337,12 @@ function drawRing() { if (!RW.w) return; if (!ringPx) sizeRing(); RW.w.postMessa
 ringThread();                    /* before anything is drawn on the ring here (a canvas drawn on can't be handed over) */
 /* the app opened = a new set of shapes, going on from where the kept clock had come */
 if (N && N.ringNow) try { const j = JSON.parse(N.ringNow() || "{}"); if (j.v > 0) rclkSet(j, false); if (j.v >= 0) RCLK.v = j.v; } catch (e) {}
-RCLK.wait = true; RW.w.postMessage({t: "newset", from: RCLK.pi});
+/* opened again while a song is still playing: the same set of shapes goes on; the refresh button asks for a new one */
+let clockOn = null, setAsked = false;
+try { setAsked = !!sessionStorage.getItem("mm_newset"); sessionStorage.removeItem("mm_newset"); } catch (e) {}
+if (N && N.ringNow && !setAsked) try { const j = JSON.parse(N.ringNow() || "{}"); if (j.run && j.v > 0) clockOn = j; } catch (e) {}
+if (clockOn) { rclkSet(clockOn, true); RW.w.postMessage({t: "sync", st: RCLK.st, sp: RCLK.sp, at: RCLK.at, live: true, sv: RING_TURN, back: true}); }
+else { RCLK.wait = true; newSetAsk(); }
 if (window.ResizeObserver) new ResizeObserver(() => { ringPx = 0; sizeRing(); drawRing(); }).observe($("#disc"));
 document.addEventListener("visibilitychange", () => { if (document.hidden) ringStop(); else ringWake(); });
 
@@ -6019,6 +6040,7 @@ window.onRestored = async (res, info) => {
 
 document.getElementById("refresh").addEventListener("click", function () {
   const b = this; b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+  try { sessionStorage.setItem("mm_newset", "1"); } catch (e) {  }
   try { setTimeout(function () { location.reload(); }, 250); } catch (e) { /* the next tap tries again */ }
 });
 </script>

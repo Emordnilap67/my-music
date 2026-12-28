@@ -1,3 +1,15 @@
+**New in 24.3:**
+
+Alright, so this one's a new shape, and a few little things.
+
+- **A new shape, the eye** - it's called a vesica piscis. It's two circles, and each one goes right through the middle of the other one. So it's 1.732 to 1, the square root of 3
+- **You see a new shape right away** - when there's a new one, it comes right after the circle, just once. And then after that, it goes in with the rest of them and all
+- **Your shapes keep going** - if you swipe the app away and the song's still playing, you open it back up and it's the same set, going on like you never left. If the music's paused, it's a new set
+- **One shape's gone** - the uneven seven-sided one. I didn't like it, so there's still 70
+- **The gravitational lens is a bit thinner** - just by 10 percent, around the visualizer
+
+If you use two devices, put this one on both so they stay on the same shape.
+
 **New in 24.2:**
 
 Alright, so this one's all math, and I love it.

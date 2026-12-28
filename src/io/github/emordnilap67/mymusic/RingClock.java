@@ -62,6 +62,6 @@ final class RingClock {
 
     static synchronized String json() {
         roll();
-        return "{\"st\":" + Math.round(st) + ",\"sp\":" + Math.round(sp * 10000) / 10000.0 + ",\"at\":" + at + ",\"v\":" + v + "}";
+        return "{\"st\":" + Math.round(st) + ",\"sp\":" + Math.round(sp * 10000) / 10000.0 + ",\"at\":" + at + ",\"v\":" + v + ",\"run\":" + run + "}";
     }
 }

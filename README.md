@@ -35,8 +35,8 @@ known as MY MUSIC.*
   full-screen **karaoke** mode, and badly timed lyrics are caught and
   replaced automatically.
 - **A player worth looking at.** The record sits inside a ring of light that
-  changes shape - seventy of them, from a triangle, hexagon and octagon to a
-  pentagram, a pinwheel, gears, a mandala, a lotus, a cut gem, a pixel heart,
+  changes shape - seventy of them, from a triangle, hexagon and octagon to an
+  eye, a pentagram, a pinwheel, gears, a mandala, a lotus, a cut gem, a pixel heart,
   a four-leaf clover and the card suits - and dances to the music
   (bass, voice and treble each move their own part, and both rings bounce
   lightly on the beat), in colours taken from each song's own picture,
@@ -208,6 +208,9 @@ top right) plays the music on another device.
   (smooth, star, angular, irregular) back to back and related shapes kept
   apart. They're always shuffled, and every time you open the app it's a new
   mix, made from the next digit of pi (200 digits, so 200 different rounds).
+  If a song is still playing when you close it and open it again, the same mix
+  goes on. A shape that's new in an update comes right after the circle, once,
+  so you get to see it.
   At least 14 other shapes go by before one comes back. Each shape stays 14.4
   seconds and melts into the next for 8.9 - that's the golden ratio, 1.618 to
   1. The ring keeps moving while
