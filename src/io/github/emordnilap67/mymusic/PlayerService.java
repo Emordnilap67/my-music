@@ -537,6 +537,7 @@ public class PlayerService extends Service implements MediaPlayer.OnPreparedList
             // the song that was on got hidden or deleted
             if (now != null) {
                 load(now, 0, was);
+                Connect.favChanged();            // a device following this one asks again right away
             } else {
                 wantPlay = false;
                 stopPre();

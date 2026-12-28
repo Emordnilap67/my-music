@@ -1344,7 +1344,7 @@ let spin = 0, spinV = 0, spinIn = 0, spinInV = 0;              /* the outer ring
    when paused). Every setting is in RING_CONFIG */
 const RING_CONFIG = {
 
-  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107],
+  order: [6, 3, 0, 5, 4, 41, 62, 40, 44, 2, 33, 45, 46, 47, 42, 43, 48, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 7, 8, 63, 64, 65, 66, 67, 68, 69, 73, 74, 75, 76, 78, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 91, 93, 94, 95, 96, 97, 98, 100, 101, 102, 103, 104, 105, 106, 107],
 
   /* the golden ratio in the timing: a shape holds for 14.369 s and melts into the next for 8.881 s
      (1.618 to 1). The circle holds 22 s, and its swell comes back in just as it starts to change */
@@ -1642,7 +1642,7 @@ const FAMILY = {2: "r", 33: "r", 4: "r", 5: "r", 6: "r", 7: "r", 8: "r", 64: "r"
    Seeded by the round's number, so two devices play the same order. */
 /* the shape added last: right after the circle, once on each device - then only in its turn, like the rest */
 const NEWEST = [107];
-const ROUND0 = [0, 2, 3, 4, 42, 43, 40, 77, 41, 95, 53, 5, 6, 7, 8, 84, 87, 33, 54, 55, 56, 107, 69, 57, 58, 59, 67, 61, 60, 79, 93, 106, 97, 78, 105, 73, 80, 68, 44, 81, 48, 82, 45, 62, 91, 51, 50, 46, 85, 47, 98, 89, 65, 96, 74, 75, 76, 66, 63, 52, 100, 83, 86, 94, 64, 101, 102, 104, 103, 99];
+const ROUND0 = [0, 2, 3, 4, 42, 43, 40, 77, 41, 95, 53, 5, 6, 7, 8, 84, 87, 33, 54, 55, 56, 107, 69, 57, 58, 59, 67, 61, 60, 79, 93, 106, 97, 78, 105, 73, 80, 68, 44, 81, 48, 82, 45, 62, 91, 51, 50, 46, 85, 47, 98, 89, 65, 96, 74, 75, 76, 66, 63, 52, 100, 83, 86, 94, 64, 101, 102, 104, 103];
 const CURVE = {0: 1, 2: 1, 33: 1, 52: 1, 63: 1, 65: 1, 74: 1, 75: 1, 76: 1};
 const KIN = [[4, 42, 43, 68, 73, 78], [40, 41, 77], [0, 2, 65, 74, 76], [66, 75], [3, 45, 51, 54, 62], [5, 69], [6, 57], [7, 70],
   [58, 59, 67, 68], [44, 46, 47, 48, 50],
@@ -2597,6 +2597,9 @@ function pushPrefs() {
 
 let LIB = {playlists: []}, KEYS = new Map(), PL = null, shown = [], sortBy = load("mm_sort") || "artist", sortRev = load("mm_rev") === true;
 let ST = {}, stAt = 0, cur = null;     /* what the player last said, when, and its song */
+/* the song that is on. One just deleted is no longer in the list, but the player names it until it has moved on - it stays
+   on the screen until the next one is named, so the player and the bar never drop away */
+const songOn = () => ST.key ? KEYS.get(ST.key) || (cur && keyOf(cur) === ST.key ? cur : null) : null;
 let titlePair = null;                  /* the playing song's two colours for the home title (null = the five) */
 
 /* ---------- library ---------- */
@@ -2609,7 +2612,7 @@ async function getLib() {
   }));
   sortCache = new Map(); PL = null; libGen++;
   const was = cur;
-  cur = ST.key ? KEYS.get(ST.key) || null : null;      /* the same song, from the fresh list (player stays open) */
+  cur = songOn();                                      /* the same song, from the fresh list (player stays open) */
   if (cur && (!was || keyOf(was) !== keyOf(cur) || !$("#mtitle").textContent)) showSong(cur);
   $("#mini").classList.toggle("hidden", !cur); titleLook();
   loadPending(); mergePending(); loadPlays(); loadFavs();
@@ -3435,7 +3438,7 @@ function apply(st) {
   }
   rclkPlaying(!!(st && st.playing));
   ST = st || {}; stAt = performance.now();
-  const s = ST.key ? KEYS.get(ST.key) || null : null;
+  const s = songOn();
   if (s !== cur) { cur = s; if (s) showSong(s); markOn(); idle(loadPlays, 2000); }     /* play counts when free */
   $("#mini").classList.toggle("hidden", !cur); titleLook();
   $("#cxbar").classList.toggle("hidden", !ST.remote); $("#ndev").classList.toggle("on", !!ST.remote); if (ST.remote) $("#cxname").textContent = "on " + ST.remote;   /* Connect */

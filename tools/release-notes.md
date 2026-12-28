@@ -1,3 +1,12 @@
+**New in 24.4:**
+
+Alright, so this one's a bug fix, and one shape's gone.
+
+- **Deleting the song you're on** - it used to close the player on you, and the bar at the bottom was gone for a couple seconds, and then it came back with the next song. Now the player stays open and it just goes to the next one. Same thing if you're using your phone as the remote for your tablet
+- **One shape's gone** - the one with the two squares and the circle. That's three shapes in one, plus the inner ring, and I don't like that. So it's 69 shapes now
+
+If you use two devices, put this one on both so they stay on the same shape.
+
 **New in 24.3:**
 
 Alright, so this one's a new shape, and a few little things.
