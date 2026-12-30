@@ -5968,8 +5968,8 @@ function renderSound(full) {
   $("#sndEqSub").textContent = (E.on ? "On" : "Off") + (S.outside ? " - works on " + (S.outName || "the speaker") + " too" : " - works on Bluetooth too");
   $("#sndEqBox").classList.toggle("hidden", !E.on);
   if (full) {
-    $("#sndPre").innerHTML = '<button class="chip" data-i="-1">Flat</button>' +
-      (E.presets || []).map((p, i) => '<button class="chip" data-i="' + i + '">' + esc(p.n) + '</button>').join("");
+    $("#sndPre").innerHTML = (E.presets || []).map((p, i) => '<button class="chip" data-i="' + i + '">' + esc(p.n) + '</button>').join("") ||
+      '<button class="chip" data-i="-1">Flat</button>';
     $("#sndSimple").innerHTML = TONES.map(t => toneOf(E, t).ix.length ? '<div class="tone" data-g="' + t.g + '">' +
       '<div class="tonehd"><b>' + t.n + '</b><span class="tonev"></span></div><small>' + t.what + '</small>' +
       '<input type="range" min="' + E.min + '" max="' + E.max + '" step="50" aria-label="' + t.n + '">' +

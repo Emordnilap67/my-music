@@ -1,3 +1,9 @@
+**New in 24.6:**
+
+Alright, so this one's just a small fix.
+
+- **There's only one Flat in the equalizer now** - there were two of them. One was from the app, and the other one was from Android's own list, and it's the same thing twice. So I took the app's one out
+
 **New in 24.5:**
 
 Alright, so this one's about the sound.
