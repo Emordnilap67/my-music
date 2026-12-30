@@ -285,8 +285,7 @@ body.playing:not(.nowup) .song.on .eq i{animation-play-state:running}
 #folderBtn{--g1:#FFE066;--g2:#F0A92E}
 #hiddenBtn{--g1:#E8E5F0;--g2:#9893AE}
 #kBtn{--g1:#EBCB9F;--g2:#A87249}
-#sndBtn{--g1:#FF5FCB;--g2:#9A55FF}
-#eqBtn{--g1:#FF4F4F;--g2:#FF9B3D}
+#sndBtn{--g1:#FFF27A;--g2:#FFC400}
 /* The row fades out a little inside the frame, so a sliding button melts away before it reaches the
    frame's edge */
 
@@ -333,7 +332,7 @@ body:has(#home:not(.hidden)){background:radial-gradient(110% 45% at 22% 0%,#1c0f
   .hero{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:28px;text-align:left}
   .hero img{width:min(22vh,190px);margin:0;grid-row:1 / 3}.hero .mark{align-self:end}.hero .tag{align-self:start;margin-top:8px}
   .mark{font-size:clamp(34px,5vw,58px)}
-  .plpage{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px}
+  .tablet .plpage{grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px}
   .list{max-width:1100px}
   .sheetcard{max-width:860px}
 }
@@ -370,7 +369,7 @@ footer.mini.cv{background:#090710}
 #playall{background:linear-gradient(90deg,#E62B3B,#FF4FA3);font-weight:700}   /* red - hot pink */
 .mini b{font-weight:600}
 /* the Sound and Equalizer sheets - switches, the crossfade slider, the equalizer's bands */
-:is(#sndsheet,#eqsheet) .sheetcard{max-height:88vh;overflow-y:auto}
+#sndsheet .sheetcard{max-height:88vh;overflow-y:auto}
 .srow.sw{position:relative;padding-right:66px}
 .srow.sw::after{content:"";position:absolute;right:6px;top:50%;width:44px;height:26px;margin-top:-13px;border-radius:13px;background:var(--line);transition:background .2s}
 .srow.sw::before{content:"";position:absolute;right:27px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--mist);z-index:1;transition:right .2s,background .2s}
@@ -380,16 +379,31 @@ footer.mini.cv{background:#090710}
 .sndx small{display:block;color:var(--mist);font-size:13px;margin-top:2px}
 .sndhd{display:flex;justify-content:space-between;align-items:baseline}
 .sndhd b{font-weight:600}
-:is(#sndsheet,#eqsheet) input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--magenta)}
-/* Every slider here runs purple - magenta - blue - light blue - green, left to right;
-   the part past the knob is dimmed so you can see where it sits (--p, set by the page) */
-:is(#sndsheet,#eqsheet) input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background:transparent;--p:50%}
-:is(#sndsheet,#eqsheet) input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;
+#sndsheet input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--magenta)}
+#sndsheet input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background:transparent;--p:50%}
+#sndsheet input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;
   background:linear-gradient(90deg,transparent var(--p),rgba(18,14,31,.66) var(--p)),var(--grad)}
-:is(#sndsheet,#eqsheet) input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;
+#sndTitle{color:#FFDF3A;margin-bottom:12px}
+.spart{--a:#FFF27A;--b:#FFC400;--grad:linear-gradient(90deg,var(--a),var(--b));margin:0 0 12px;padding:4px 14px 10px;border-radius:18px;
+  border:1.5px solid transparent;background:linear-gradient(color-mix(in srgb,var(--a) 9%,#0e0b17),color-mix(in srgb,var(--b) 6%,#0e0b17)) padding-box,var(--grad) border-box}
+.spart .srow{border:0}
+.spart .srow.sw>span,.spart .sndhd span,.spart .tonehd b{display:inline-block;font-weight:700;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+.spart .sndhd b{color:var(--b)}
+.sp-eq{--a:#FF3D6E;--b:#9B5CFF;--grad:linear-gradient(90deg,#FF2D5F,#FFB52E 48%,#9B5CFF)}
+.sp-bt{--a:#4B78FF;--b:#2FF0DC}
+.sp-ld{--a:#12C97C;--b:#C4FF5A}
+.sp-xf{--a:#FF2FB0;--b:#FFA477}
+.tone,.band{--grad:linear-gradient(90deg,var(--a),var(--b))}
+[data-g=bass]{--a:#FF1F57;--b:#FF9440}
+[data-g=mid]{--a:#FFA81F;--b:#FFF072}
+[data-g=treb]{--a:#7B4DFF;--b:#FF8DF4}
+.spart :is(.tonev.up,.tonev.down){color:var(--b)}
+.spart .band span{color:color-mix(in srgb,var(--b) 80%,#fff)}
+#sndsheet .chip[aria-pressed="true"]{background:var(--grad);color:#07050d;border-color:transparent}
+#sndsheet .srow.sw[aria-pressed="true"]::before{background:#fff;box-shadow:0 0 0 1px rgba(7,5,13,.25)}
+#sndsheet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-9px;
   border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(7,5,13,.55),0 0 12px rgba(255,255,255,.35)}
 #sndEqBox{padding:4px 4px 10px}
-#sndPre .chip.on{background:var(--grad);color:#07050d;border-color:transparent}
 .band{display:grid;grid-template-columns:62px 1fr 60px;align-items:center;gap:8px}
 .band span{color:var(--mist);font-size:13px}
 .band b{font-weight:500;font-size:14px;text-align:right}
@@ -863,9 +877,8 @@ button,a,input,.song,.pl{touch-action:manipulation}
       <button id="scan" class="ghost">Update library</button>
       <button id="folderBtn" class="ghost">Music folder</button>
       <button id="hiddenBtn" class="ghost hidden">Hidden songs</button>
-      <button id="kBtn" class="ghost">Backup</button>
       <button id="sndBtn" class="ghost">Sound</button>
-      <button id="eqBtn" class="ghost">Equalizer</button>
+      <button id="kBtn" class="ghost">Backup</button>
     </div>
     <span id="made"></span>
   </div>
@@ -993,25 +1006,8 @@ button,a,input,.song,.pl{touch-action:manipulation}
 <div id="sndsheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sndTitle">
   <div class="sheetcard">
     <b id="sndTitle">Sound</b>
-    <button id="sndLevel" class="srow sw" aria-pressed="true">Even out the volume<small id="sndLevelSub"></small></button>
-    <div class="srow sndx">
-      <div class="sndhd"><span>Louder on Bluetooth</span><b id="sndBoV"></b></div>
-      <input id="sndBo" type="range" min="0" max="18" step="1" aria-label="Louder on Bluetooth, in dB">
-      <small id="sndBoSub"></small>
-    </div>
-    <div class="srow sndx">
-      <div class="sndhd"><span>Crossfade</span><b id="sndXfV"></b></div>
-      <input id="sndXf" type="range" min="0" max="12" step="1" aria-label="Crossfade in seconds">
-      <small>Each song blends into the next, starting where its music ends - silence at the ends is skipped. Next and Previous blend quickly. 0 = off.</small>
-    </div>
-    <button id="sndClose" class="srow">Close</button>
-  </div>
-</div>
-<!-- the equalizer has its own button and sheet; Sound keeps evening out, Louder on Bluetooth and the crossfade -->
-<div id="eqsheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="eqTitle">
-  <div class="sheetcard">
-    <b id="eqTitle">Equalizer</b>
-    <button id="sndEq" class="srow sw" aria-pressed="false">Use the equalizer<small id="sndEqSub"></small></button>
+    <div class="spart sp-eq">
+      <button id="sndEq" class="srow sw" aria-pressed="false"><span>Equalizer</span><small id="sndEqSub"></small></button>
     <div id="sndEqBox" class="hidden">
       <p id="sndSum" class="sndsum"></p>
       <div id="sndPre" class="chips"></div>
@@ -1019,7 +1015,25 @@ button,a,input,.song,.pl{touch-action:manipulation}
       <button id="sndAdv" class="sndadv" aria-expanded="false">Every band, one by one (advanced)</button>
       <div id="sndBands" class="hidden"></div>
     </div>
-    <button id="eqClose" class="srow">Close</button>
+    </div>
+    <div class="spart sp-bt">
+      <div class="srow sndx">
+        <div class="sndhd"><span>Louder on Bluetooth</span><b id="sndBoV"></b></div>
+        <input id="sndBo" type="range" min="0" max="10" step="1" aria-label="Louder on Bluetooth, 0 to 10">
+        <small id="sndBoSub"></small>
+      </div>
+    </div>
+    <div class="spart sp-ld">
+      <button id="sndLevel" class="srow sw" aria-pressed="true"><span>Even out the volume</span><small id="sndLevelSub"></small></button>
+    </div>
+    <div class="spart sp-xf">
+      <div class="srow sndx">
+        <div class="sndhd"><span>Crossfade</span><b id="sndXfV"></b></div>
+        <input id="sndXf" type="range" min="0" max="12" step="1" aria-label="Crossfade in seconds">
+        <small>Each song blends into the next, with the silence at the ends skipped. Next and Previous blend quickly. 0 = off.</small>
+      </div>
+    </div>
+    <button id="sndClose" class="srow">Close</button>
   </div>
 </div>
 
@@ -2707,6 +2721,8 @@ function plSub(p) {
 }
 /* a sideways screen (600 px+, landscape - a phone or a tablet) gets the wide home - see the WIDE css. The playlists redraw when it
    turns. */
+/* a tablet (600 px or more on its short side): six playlists in a row when it is held sideways */
+document.documentElement.classList.toggle("tablet", Math.min(screen.width, screen.height) >= 600);
 const WIDE = window.matchMedia("(orientation: landscape) and (min-width: 600px)");
 try { WIDE.addEventListener("change", function () { if (typeof LIB !== "undefined" && LIB) renderHome(); }); } catch (e) { /* old WebView: next open */ }
 function renderHome() {
@@ -5876,10 +5892,10 @@ const closeKit = () => $("#ksheet").classList.add("hidden");
 let SND = null, sndT = 0;
 const sendSound = o => { try { N.setSound(JSON.stringify(o)); } catch (e) {} };
 /* how far along each slider is, for its colour (CSS --p) */
-const sndFill = () => document.querySelectorAll('#sndsheet input[type=range], #eqsheet input[type=range]').forEach(r => {
+const sndFill = () => document.querySelectorAll('#sndsheet input[type=range]').forEach(r => {
   const lo = +r.min || 0, hi = +r.max || 100; r.style.setProperty("--p", ((+r.value - lo) / (hi - lo) * 100).toFixed(1) + "%"); });
 const dbTxt = mb => (mb > 0 ? "+" : mb < 0 ? "\u2212" : "") + (Math.abs(mb) / 100).toFixed(Math.abs(mb) % 100 ? 1 : 0) + " dB";
-const boTxt = v => +v ? "+" + (+v) + " dB" : "Off";
+const boTxt = v => +v ? (+v) + " of 10" : "Off";
 const hzTxt = hz => hz >= 1000 ? (hz / 1000).toFixed(hz % 1000 ? 1 : 0) + " kHz" : hz + " Hz";
 /* The bands are grouped into Bass (under 300 Hz), Middle (300 Hz - 3 kHz) and Treble (3 kHz and
    up). Each group has one slider; moving it moves every band in it. Every value is said in words. */
@@ -5907,13 +5923,14 @@ function sndToneShow() {
   sndFill();
 }
 /* Sound and Equalizer are two sheets on the same settings */
-function openSound(id) {
+function openSound() {
   if (!N || !N.sound) return;
   try { SND = JSON.parse(N.sound()); } catch (e) { return; }
   renderSound(true);
-  $(id).classList.remove("hidden");
+  $("#sndsheet").classList.remove("hidden");
+  $("#sndsheet .sheetcard").scrollTop = 0;
 }
-const closeSound = () => { $("#sndsheet").classList.add("hidden"); $("#eqsheet").classList.add("hidden"); };
+const closeSound = () => $("#sndsheet").classList.add("hidden");
 function sndPresetMark() {
   const E = SND.eq, same = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1);
   $("#sndPre").querySelectorAll(".chip").forEach(c => {
@@ -5935,9 +5952,9 @@ function renderSound(full) {
   $("#sndBoV").textContent = boTxt(S.boost);
   /* on Bluetooth the quieter songs are lifted (a loud one plays as it is), the lift comes in on the top part of the
      phone's volume so every step up is louder, and the sheet names the speaker it is playing through */
-  $("#sndBoSub").textContent = "Bluetooth speakers, Alexa, earbuds, the car and headphones: the quieter songs are lifted this much more - a song that is already loud plays as it is. " +
-    "It comes in on the top part of your phone's volume, so every step up is louder, all the way to max. The phone's own speaker stays the same. 0 = off." +
-    (S.outside ? " Playing through " + (S.outName || "one") + " now." : " Nothing connected right now.");
+  $("#sndBoSub").textContent = (S.outside ? "Playing through " + (S.outName || "a speaker") + " now. " : "Nothing connected right now. ") +
+    (S.lifts === false ? "This phone can only lift the quiet songs, at 8 and up. " : "Every step up is louder, never quieter. A song that is already very loud has less room to grow. ") +
+    "For Bluetooth speakers, Alexa, earbuds, the car and headphones. 0 = off.";
   $("#sndXf").value = S.xfade;
   $("#sndXfV").textContent = S.xfade ? S.xfade + " s" : "Off";
   const E = S.eq || {}, b = $("#sndEq");
@@ -5948,7 +5965,7 @@ function renderSound(full) {
     return;
   }
   b.setAttribute("aria-pressed", !!E.on);
-  $("#sndEqSub").textContent = E.on ? "On - tap a preset, or set each band" : "Off";
+  $("#sndEqSub").textContent = (E.on ? "On" : "Off") + (S.outside ? " - works on " + (S.outName || "the speaker") + " too" : " - works on Bluetooth too");
   $("#sndEqBox").classList.toggle("hidden", !E.on);
   if (full) {
     $("#sndPre").innerHTML = '<button class="chip" data-i="-1">Flat</button>' +
@@ -5957,7 +5974,7 @@ function renderSound(full) {
       '<div class="tonehd"><b>' + t.n + '</b><span class="tonev"></span></div><small>' + t.what + '</small>' +
       '<input type="range" min="' + E.min + '" max="' + E.max + '" step="50" aria-label="' + t.n + '">' +
       '<div class="ends"><span>Less</span><span>Normal</span><span>More</span></div></div>' : "").join("");
-    $("#sndBands").innerHTML = E.hz.map((hz, i) => '<label class="band"><span>' + bandName(hz) + '<small>' + hzTxt(hz) + '</small></span>' +
+    $("#sndBands").innerHTML = E.hz.map((hz, i) => '<label class="band" data-g="' + (TONES.find(t => t.is(hz)) || TONES[1]).g + '"><span>' + bandName(hz) + '<small>' + hzTxt(hz) + '</small></span>' +
       '<input type="range" min="' + E.min + '" max="' + E.max + '" step="50" value="' + E.lv[i] + '" data-b="' + i + '" aria-label="' + hzTxt(hz) + '">' +
       '<b>' + dbTxt(E.lv[i]) + '</b></label>').join("");
   }
@@ -5965,8 +5982,7 @@ function renderSound(full) {
   sndToneShow();
   sndFill();
 }
-$("#sndBtn").onclick = () => openSound("#sndsheet");
-$("#eqBtn").onclick = () => openSound("#eqsheet");
+$("#sndBtn").onclick = openSound;
 $("#sndAdv").onclick = () => { const b = $("#sndAdv"), open = b.getAttribute("aria-expanded") !== "true";
   b.setAttribute("aria-expanded", open); $("#sndBands").classList.toggle("hidden", !open); };
 $("#sndSimple").addEventListener("input", e => {
@@ -5977,9 +5993,7 @@ $("#sndSimple").addEventListener("input", e => {
   clearTimeout(sndT); sndT = setTimeout(() => sendSound({eqLv: E.lv}), 120);
 });
 $("#sndClose").onclick = closeSound;
-$("#eqClose").onclick = closeSound;
 $("#sndsheet").addEventListener("click", e => { if (e.target.id === "sndsheet") closeSound(); });
-$("#eqsheet").addEventListener("click", e => { if (e.target.id === "eqsheet") closeSound(); });
 $("#sndLevel").onclick = () => { if (!SND) return; SND.level = !SND.level; sendSound({level: SND.level}); renderSound(); };
 $("#sndBo").oninput = e => { $("#sndBoV").textContent = boTxt(e.target.value); sndFill(); };
 $("#sndBo").onchange = e => { if (!SND) return; SND.boost = +e.target.value; sendSound({boost: SND.boost}); renderSound(); };

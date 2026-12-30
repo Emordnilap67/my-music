@@ -1,3 +1,13 @@
+**New in 24.5:**
+
+Alright, so this one's about the sound.
+
+- **Sound is one button now** - the equalizer had its own button, and Sound had everything else, and that's two places for the same thing. So now it's one yellow button and it's all in there: the equalizer, Louder on Bluetooth, evening out the volume, and the crossfade. Each one's got its own colours, so you can tell them apart
+- **Louder on Bluetooth is actually louder** - I would turn it up, and it would lower the volume. The thing Android has for that squeezes the loud parts, so a loud song got quieter. It's a different one now, and it goes from 0 to 10, and 0 is off. If a song's really loud already, 10 is a lot, so start at like 4 or 5 and go from there
+- **Six playlists in a row on a tablet** - when it's sideways. They were way too big before
+
+**Louder on Bluetooth** needs Android 9 or newer. If you had it turned up before, check where it's at, because the numbers are different now.
+
 **New in 24.4:**
 
 Alright, so this one's a bug fix, and one shape's gone.

@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.audiofx.DynamicsProcessing;
 import android.media.audiofx.Equalizer;
 import android.media.audiofx.LoudnessEnhancer;
 import android.os.Build;
@@ -16,25 +17,17 @@ import org.json.JSONObject;
  * The Sound settings and the effects on each player.
  * - EVEN OUT THE VOLUME (on unless turned off): each song is brought to about the same
  *   loudness (Loud.java measures it). A loud song is turned down with the player's own
- *   volume; a quiet one is turned up with Android's LoudnessEnhancer, which keeps the peaks
- *   from clipping.
+ *   volume; a quiet one is turned up, with a limiter holding back the peaks.
  * - CROSSFADE (6 s unless changed, 0 = off): songs blend into each other; see PlayerService.
- * - EQUALIZER (off unless turned on): Android's own, with this phone's bands and presets.
- * - LOUDER ON BLUETOOTH (+8 dB unless changed, 0 = off): on a Bluetooth
- *   speaker, earbuds, the car, wired or USB headphones every song gets this much more, through the same
- *   LoudnessEnhancer (it holds the peaks back, so nothing clips). The phone's own speaker stays as it was.
- * - on Bluetooth a song is never turned down any more (a loud EDM master was cut 4-6 dB to
- *   even it out, and the boost only won that back), then the boost goes on top: 12 dB unless changed, up to 18.
- *   The Sound sheet says which speaker it is playing through.
- * - THE PHONE'S VOLUME ON BLUETOOTH works all the way to the top (with the equalizer and the boost on, it went
- *   no louder past about half - with them off it did, and a boost on a loud song made it quieter):
- *   . the equalizer keeps its shape but never adds volume on an outside speaker - its top band sits at 0 dB and the
- *     rest below it. Android's equalizer, when a band goes UP, turns the whole sound down by more than that and holds
- *     it there from about half the phone's volume up (that was the dead top half);
- *   . Louder on Bluetooth only lifts a song quieter than the common loudness - one already loud plays as it is
- *     (lifting it only squeezed it, quieter);
- *   . the lift and the boost follow the phone's volume (topShare): none on the lower part of the slider, all of it
- *     at the top, coming in over its top TOP_DB - every step up is louder, all the way to max.
+ * - EQUALIZER (off unless turned on): Android's own, with this phone's bands and presets. Its top band sits at 0 dB and
+ *   the gain gives that back, so more bass is more bass and never a quieter song.
+ * - LOUDER ON BLUETOOTH (0 to 10 dB, 0 = off): on a Bluetooth speaker, earbuds, the car, wired or USB headphones every
+ *   song is turned up this much. The phone's own speaker stays as it was. The Sound sheet says which speaker it is
+ *   playing through.
+ * - HOW IT IS TURNED UP: DynamicsProcessing (Android 9 and newer) - a plain gain, then a limiter that only holds back the
+ *   very top. Every step up is louder or, for a song with no room left, the same. Android's LoudnessEnhancer squeezes
+ *   everything above about -8 dB seven to one, so a few dB more made most songs quieter; it stays only for a phone
+ *   without DynamicsProcessing. Android puts the phone's volume on after it, so every step of the volume counts.
  * Settings live in the player's preferences, so the player uses them with the app closed.
  */
 final class Sound {
@@ -55,9 +48,9 @@ final class Sound {
         return Math.max(0, Math.min(12, prefs(c).getInt("xfade", 6))) * 1000;
     }
 
-    /** how many dB louder on Bluetooth and other outside speakers (0 = off) - 12 unless changed, up to 18 */
+    /** how many dB louder on Bluetooth and other outside speakers (0 = off) - 10 unless changed */
     static int boostDb(Context c) {
-        return Math.max(0, Math.min(18, prefs(c).getInt("boost", 12)));
+        return Math.max(0, Math.min(10, prefs(c).getInt("boost", 10)));
     }
 
     /** the music goes out to a Bluetooth / wired / USB device, not the phone's own speaker */
@@ -115,28 +108,21 @@ final class Sound {
         }
     }
 
-    /** the dB over which the lift and the boost come in, at the top of the phone's volume */
-    static final float TOP_DB = 10f;
-
-    /** how much of the lift and the boost play at the phone's volume now - 0 low on the slider, 1 at the top */
-    static float topShare(Context c, MediaPlayer m) {
+    /** this phone has DynamicsProcessing and it opens */
+    private static Boolean canLift;
+    private static boolean lifts(Context c) {
+        if (canLift != null) return canLift;
+        boolean ok = false;
+        if (Build.VERSION.SDK_INT >= 28) {
         try {
             AudioManager am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
-            int i = am.getStreamVolume(AudioManager.STREAM_MUSIC), max = am.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-            if (max <= 0 || i >= max) return 1f;
-            if (i <= 0) return 0f;
-            float db = Float.NaN;
-            if (Build.VERSION.SDK_INT >= 28) {             // Android's own dB for this step on this speaker
-                AudioDeviceInfo d = outDevice(c);
-                if (d == null && m != null) d = m.getRoutedDevice();
-                int t = d != null ? d.getType() : AudioDeviceInfo.TYPE_BLUETOOTH_A2DP;
-                db = am.getStreamVolumeDb(AudioManager.STREAM_MUSIC, i, t) - am.getStreamVolumeDb(AudioManager.STREAM_MUSIC, max, t);
+                new Lift(am.generateAudioSessionId()).release();
+                ok = true;
+            } catch (Throwable ignored) {
             }
-            if (Float.isNaN(db) || Float.isInfinite(db) || db > 0f) db = 40f * (float) Math.log10((double) i / max);   // about the same
-            return Math.max(0f, Math.min(1f, 1f + db / TOP_DB));
-        } catch (Throwable e) {
-            return 1f;
         }
+        canLift = ok;
+        return ok;
     }
 
     static boolean eqOn(Context c) {
@@ -161,17 +147,51 @@ final class Sound {
 
     // ------------------------------------------------------------------ the effects on one player
 
-    /** the equalizer and the quiet-song boost on one player's sound */
+    /** Louder on Bluetooth: turns a song up by so many dB, with a limiter after it for the peaks. (LoudnessEnhancer squeezes
+        everything loud together first, so more of it made a loud song quieter.) */
+    private static final class Lift {
+        private static final float FROM = -6f, HOLD = 10f;
+        private final DynamicsProcessing d;
+        Lift(int session) {
+            DynamicsProcessing.Config.Builder b = new DynamicsProcessing.Config.Builder(
+                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2, false, 0, false, 0, false, 0, true);
+            b.setPreferredFrameDuration(10f);
+            b.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 1f, 60f, HOLD, FROM, 0f));
+            d = new DynamicsProcessing(0, session, b.build());
+        }
+        void set(float db) {
+            if (db > 0.05f) {
+                d.setInputGainAllChannelsTo(db);
+                if (!d.getEnabled()) d.setEnabled(true);
+            } else if (d.getEnabled()) {
+                d.setEnabled(false);
+            }
+        }
+        void release() {
+            d.release();
+        }
+    }
+    /** the equalizer and the lift on one player's sound */
     static final class Fx {
         private Equalizer eq;
+        private Lift lift;
         private LoudnessEnhancer le;
 
+        private float eqTop;
         static Fx attach(Context c, MediaPlayer m) {
             Fx f = new Fx();
             int s = m.getAudioSessionId();
+            if (Build.VERSION.SDK_INT >= 28) {
+                try {
+                    f.lift = new Lift(s);
+                } catch (Throwable ignored) {
+                }
+            }
+            if (f.lift == null) {
             try {
                 f.le = new LoudnessEnhancer(s);
             } catch (Throwable ignored) {
+                }
             }
             try {
                 f.eq = new Equalizer(0, s);
@@ -182,21 +202,30 @@ final class Sound {
         }
 
         /** turn the song up this many dB (0 or less = off) */
-        void boost(float db) {
-            if (le == null) return;
+        float gain(float db, float room) {
+            if (lift != null) {
+                float g = Math.min(db + eqTop, room + eqTop / 2);
             try {
-                if (db > 0.05f) {
-                    le.setTargetGain(Math.round(db * 100));
-                    le.setEnabled(true);
-                } else {
-                    le.setEnabled(false);
+                    lift.set(g);
+                    return g < 0 ? (float) Math.pow(10, g / 20.0) : 1f;
+                } catch (Throwable t) {
+                    return db < 0 ? (float) Math.pow(10, db / 20.0) : 1f;
                 }
+            }
+            if (le != null) {
+                try {
+                    boolean on = db >= 8f && room >= 11f;
+                    if (on) le.setTargetGain(Math.round(db * 100));
+                    le.setEnabled(on);
             } catch (Throwable ignored) {
             }
         }
 
         /** the equalizer as the settings say */
+            return db < 0 ? (float) Math.pow(10, db / 20.0) : 1f;
+        }
         void equalize(Context c) {
+            eqTop = 0;
             if (eq == null) return;
             try {
                 if (!eqOn(c)) {
@@ -207,12 +236,13 @@ final class Sound {
                 short n = eq.getNumberOfBands();
                 short[] r = eq.getBandLevelRange();
                 int top = 0;                                 // on an outside speaker the top band sits at 0 dB
-                if (outside(c)) for (short b = 0; b < n; b++) top = Math.max(top, Math.min(r[1], b < lv.length ? lv[b] : 0));
+                if (lift != null || outside(c)) for (short b = 0; b < n; b++) top = Math.max(top, Math.min(r[1], b < lv.length ? lv[b] : 0));
                 for (short b = 0; b < n; b++) {
                     int v = b < lv.length ? lv[b] : 0;
                     eq.setBandLevel(b, (short) Math.max(r[0], Math.min(r[1], v) - top));
                 }
                 eq.setEnabled(true);
+                if (lift != null) eqTop = top / 100f;
             } catch (Throwable ignored) {
             }
         }
@@ -223,10 +253,15 @@ final class Sound {
             } catch (Throwable ignored) {
             }
             try {
+                if (lift != null) lift.release();
+            } catch (Throwable ignored) {
+            }
+            try {
                 if (le != null) le.release();
             } catch (Throwable ignored) {
             }
             eq = null;
+            lift = null;
             le = null;
         }
     }
@@ -242,6 +277,7 @@ final class Sound {
             o.put("boost", boostDb(c));
             o.put("outside", outside(c));
             o.put("outName", outName(c));
+            o.put("lifts", lifts(c));
             o.put("measured", Loud.count(c));
             o.put("total", Library.get(c).byKey.size());
             JSONObject e = new JSONObject();
@@ -292,7 +328,7 @@ final class Sound {
             SharedPreferences.Editor ed = prefs(c).edit();
             if (o.has("level")) ed.putBoolean("level", o.getBoolean("level"));
             if (o.has("xfade")) ed.putInt("xfade", Math.max(0, Math.min(12, o.getInt("xfade"))));
-            if (o.has("boost")) ed.putInt("boost", Math.max(0, Math.min(18, o.getInt("boost"))));
+            if (o.has("boost")) ed.putInt("boost", Math.max(0, Math.min(10, o.getInt("boost"))));
             if (o.has("eqOn")) ed.putBoolean("eqOn", o.getBoolean("eqOn"));
             if (o.has("eqLv")) {
                 JSONArray a = o.getJSONArray("eqLv");

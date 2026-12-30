@@ -143,16 +143,14 @@ top right) plays the music on another device.
   the MP3 itself, in the background and never into the song that's playing.
   They go wherever the file goes and never need the internet again. The
   sound, picture and other tags stay exactly as they were.
-- **Sound:** every song at about the same loudness (measured once, the way
-  broadcasters do it, with a limiter so nothing distorts), gapless
-  crossfade that starts where a song's music really ends, and **Louder on
-  Bluetooth** - the quieter songs lifted up to 18 dB more on speakers, earbuds,
-  the car and headphones (a song that's already loud plays as it is), coming in
-  on the top steps of the phone's volume so every step up is louder; the
-  phone's own speaker stays as it was. Home screen > **Sound**.
-- **Equalizer:** in plain words - "more bass", not "60 Hz" - with Bass, Middle
-  and Treble sliders, your phone's presets and every band under Advanced.
-  Home screen > **Equalizer**.
+- **Sound:** one button on the home screen, one page. The **equalizer** in plain
+  words - "more bass", not "60 Hz" - with Bass, Middle and Treble sliders, your
+  phone's presets and every band under Advanced. **Louder on Bluetooth**, from
+  0 to 10, for Bluetooth speakers, earbuds, the car and headphones: it turns the
+  whole song up, with a limiter for the peaks (0 is off, and the phone's own
+  speaker stays as it was). Every song at about the same loudness (measured
+  once, the way broadcasters do it). And a gapless **crossfade** that starts
+  where a song's music really ends.
 - **Queue:** **Play next** or **Add to queue** from the song menu. The player
   always shows what's **Up next**; tap it to see or change the queue, and tap
   any song in it to play it right away.
